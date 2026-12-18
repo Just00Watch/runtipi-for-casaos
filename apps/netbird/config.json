@@ -1,0 +1,26 @@
+{
+  "name": "NetBird",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 21016,
+  "id": "netbird",
+  "tipi_version": 1,
+  "version": "0.62.3",
+  "categories": [
+    "network"
+  ],
+  "description": "NetBird combines a WireGuard®-based overlay network with Zero Trust Network Access, providing a unified open source platform for reliable and secure connectivity.\n\n- Secure Remote Access – Enable least privilege network access in a few clicks\n- Zero-Config Deployment – Replace legacy VPNs with a peer-to-peer WireGuard®-based network\n- Seamless SSO with MFA – Secure your network access with session-based SSO & MFA\n- Dynamic Posture Checks – Grant access only to devices meeting your security rules\n- Centralized Network Management – Control your private network from a single place\n- Detailed Activity Logging – Identify who did what, and when in your network\n\n**Learn More:**\n- [NetBird Website](https://netbird.io)\n- [Documentation](https://docs.netbird.io)\n- [Self-Hosting Guide](https://docs.netbird.io/selfhosted/selfhosted-quickstart)\n- [NetBird GitHub](https://github.com/netbirdio/netbird)\n- [Slack Community](https://docs.netbird.io/slack-url)",
+  "short_desc": "Connect your devices into a secure WireGuard®-based overlay network with SSO, MFA and granular access controls",
+  "author": "NetBird GmbH",
+  "source": "https://github.com/netbirdio/netbird",
+  "website": "https://netbird.io",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "created_at": 1796947964656,
+  "updated_at": 1796947964656,
+  "min_tipi_version": "4.5.0"
+}

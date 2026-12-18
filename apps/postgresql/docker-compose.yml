@@ -1,0 +1,21 @@
+services:
+  postgresql:
+    container_name: postgresql
+    environment:
+      PGID: '1000'
+      POSTGRES_DB: casaos
+      POSTGRES_PASSWORD: casaos
+      POSTGRES_USER: casaos
+      PUID: '1000'
+      TZ: ${TZ}
+    image: postgres:17.4
+    restart: unless-stopped
+    volumes:
+    - source: /DATA/AppData/postgresql/data
+      target: /var/lib/postgresql/data
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 5432
+x-runtipi:
+  schema_version: 2

@@ -1,0 +1,21 @@
+services:
+  jenkins:
+    container_name: jenkin
+    cpu_shares: 50
+    hostname: Jenkins
+    image: jenkins/jenkins:lts-jdk17
+    privileged: false
+    restart: unless-stopped
+    user: root
+    volumes:
+    - source: /DATA/AppData/Jenkins/data
+      target: /data
+      type: bind
+    - source: /var/lib/docker/volumes/b098c98b2c5dec792246dc33375853c05958ace7c144f4aa157326a6f6c0de4c/_data
+      target: /var/jenkins_home
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 8080
+x-runtipi:
+  schema_version: 2

@@ -1,0 +1,21 @@
+services:
+  smokeping:
+    container_name: smokeping
+    environment:
+      PGID: '1000'
+      PUID: '1000'
+      TZ: ${TZ}
+    image: linuxserver/smokeping:2.9.0
+    restart: unless-stopped
+    volumes:
+    - source: /DATA/AppData/smokeping/config
+      target: /config
+      type: bind
+    - source: /DATA/AppData/smokeping/data
+      target: /data
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 80
+x-runtipi:
+  schema_version: 2

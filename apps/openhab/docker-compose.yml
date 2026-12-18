@@ -1,0 +1,32 @@
+services:
+  openhab:
+    container_name: openhab
+    environment:
+      CRYPTO_POLICY: unlimited
+      PGID: '1000'
+      PUID: '1000'
+    image: openhab/openhab:5.1.4
+    restart: unless-stopped
+    volumes:
+    - read_only: true
+      source: /etc/localtime
+      target: /etc/localtime
+      type: bind
+    - read_only: true
+      source: /etc/timezone
+      target: /etc/timezone
+      type: bind
+    - source: ${APP_DATA_DIR}/data/addons
+      target: /openhab/addons
+      type: bind
+    - source: ${APP_DATA_DIR}/data/conf
+      target: /openhab/conf
+      type: bind
+    - source: ${APP_DATA_DIR}/data/userdata
+      target: /openhab/userdata
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 80
+x-runtipi:
+  schema_version: 2

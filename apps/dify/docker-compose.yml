@@ -1,0 +1,229 @@
+networks:
+  dify:
+    name: dify
+  ssrf_proxy_network:
+    driver: bridge
+    internal: true
+services:
+  api:
+    container_name: dify-api
+    depends_on:
+    - db
+    - redis
+    environment:
+      APP_WEB_URL: ''
+      CELERY_BROKER_URL: redis://:difyai123456@redis:6379/1
+      CODE_EXECUTION_API_KEY: dify-sandbox
+      CODE_EXECUTION_ENDPOINT: http://sandbox:8194
+      CODE_MAX_NUMBER: '9223372036854775807'
+      CODE_MAX_NUMBER_ARRAY_LENGTH: '1000'
+      CODE_MAX_OBJECT_ARRAY_LENGTH: '30'
+      CODE_MAX_STRING_ARRAY_LENGTH: '30'
+      CODE_MAX_STRING_LENGTH: '80000'
+      CODE_MIN_NUMBER: '-9223372036854775808'
+      CONSOLE_API_URL: ''
+      CONSOLE_CORS_ALLOW_ORIGINS: '*'
+      CONSOLE_WEB_URL: ''
+      DB_DATABASE: dify
+      DB_HOST: db
+      DB_PASSWORD: difyai123456
+      DB_PORT: '5432'
+      DB_USERNAME: postgres
+      FILES_ACCESS_TIMEOUT: '300'
+      FILES_URL: ''
+      INDEXING_MAX_SEGMENTATION_TOKENS_LENGTH: '1000'
+      INIT_PASSWORD: ''
+      LOG_LEVEL: INFO
+      MIGRATION_ENABLED: 'true'
+      MODE: api
+      REDIS_DB: '0'
+      REDIS_HOST: redis
+      REDIS_PASSWORD: difyai123456
+      REDIS_PORT: '6379'
+      SECRET_KEY: CHANGE_ME_SECRET_KEYFJLK7U
+      SERVICE_API_URL: ''
+      SSRF_PROXY_HTTPS_URL: http://ssrf_proxy:3128
+      SSRF_PROXY_HTTP_URL: http://ssrf_proxy:3128
+      STORAGE_LOCAL_PATH: storage
+      STORAGE_TYPE: local
+      TEMPLATE_TRANSFORM_MAX_LENGTH: '80000'
+      VECTOR_STORE: weaviate
+      WEAVIATE_API_KEY: WVF5YThaHlkYwhGUSmCRgsX3tD5ngdN8pkih
+      WEAVIATE_ENDPOINT: http://weaviate:8080
+      WEB_API_CORS_ALLOW_ORIGINS: '*'
+    image: langgenius/dify-api:0.15.8
+    networks:
+    - ssrf_proxy_network
+    - dify
+    restart: unless-stopped
+    volumes:
+    - ${APP_DATA_DIR}/data/data/app/api/storage:/app/api/storage
+  config:
+    container_name: dify-config
+    image: ns2kracy/dify-config:latest
+    networks:
+    - dify
+    restart: unless-stopped
+    volumes:
+    - source: ${APP_DATA_DIR}/data/data/nginx
+      target: /configs/nginx
+      type: bind
+    - source: ${APP_DATA_DIR}/data/data/ssrf_proxy
+      target: /configs/ssrf_proxy
+      type: bind
+    - source: ${APP_DATA_DIR}/data/data/sandbox
+      target: /configs/sandbox
+      type: bind
+  db:
+    command: "postgres -c 'max_connections=100'\n         -c 'shared_buffers=128MB'\n\
+      \         -c 'work_mem=4MB'\n         -c 'maintenance_work_mem=64MB'\n     \
+      \    -c 'effective_cache_size=4096MB'\n"
+    container_name: dify-db
+    environment:
+      PGDATA: /var/lib/postgresql/data/pgdata
+      PGUSER: postgres
+      POSTGRES_DB: dify
+      POSTGRES_PASSWORD: difyai123456
+    healthcheck:
+      interval: 1s
+      retries: 30
+      test:
+      - CMD
+      - pg_isready
+      timeout: 3s
+    image: postgres:15-alpine
+    networks:
+    - dify
+    restart: unless-stopped
+    volumes:
+    - ${APP_DATA_DIR}/data/data/db/data:/var/lib/postgresql/data
+  nginx:
+    container_name: dify-nginx
+    depends_on:
+    - api
+    - web
+    - config
+    image: nginx:latest
+    networks:
+    - dify
+    ports:
+    - 3702:80/tcp
+    restart: unless-stopped
+    volumes:
+    - ${APP_DATA_DIR}/data/data/nginx:/etc/nginx
+  redis:
+    command: redis-server --requirepass difyai123456
+    container_name: dify-redis
+    environment:
+      REDISCLI_AUTH: difyai123456
+    healthcheck:
+      test:
+      - CMD
+      - redis-cli
+      - ping
+    image: redis:6-alpine
+    networks:
+    - dify
+    restart: unless-stopped
+    volumes:
+    - ${APP_DATA_DIR}/data/data/redis/data:/data
+  sandbox:
+    container_name: dify-sandbox
+    depends_on:
+    - config
+    environment:
+      API_KEY: dify-sandbox
+      ENABLE_NETWORK: 'true'
+      GIN_MODE: release
+      HTTPS_PROXY: http://ssrf_proxy:3128
+      HTTP_PROXY: http://ssrf_proxy:3128
+      SANDBOX_PORT: '8194'
+      WORKER_TIMEOUT: '15'
+    image: langgenius/dify-sandbox:0.2.11
+    networks:
+    - ssrf_proxy_network
+    restart: unless-stopped
+    volumes:
+    - ${APP_DATA_DIR}/data/data/sandbox/dependencies:/dependencies
+  ssrf_proxy:
+    container_name: dify-ssrf_proxy
+    depends_on:
+    - config
+    environment:
+      COREDUMP_DIR: /var/spool/squid
+      HTTP_PORT: '3128'
+      REVERSE_PROXY_PORT: '8194'
+      SANDBOX_HOST: sandbox
+      SANDBOX_PORT: '8194'
+    image: ubuntu/squid:latest
+    networks:
+    - ssrf_proxy_network
+    - dify
+    restart: unless-stopped
+    volumes:
+    - ${APP_DATA_DIR}/data/data/ssrf_proxy:/etc/squid
+  weaviate:
+    container_name: dify-weaviate
+    environment:
+      AUTHENTICATION_ANONYMOUS_ACCESS_ENABLED: 'false'
+      AUTHENTICATION_APIKEY_ALLOWED_KEYS: WVF5YThaHlkYwhGUSmCRgsX3tD5ngdN8pkih
+      AUTHENTICATION_APIKEY_ENABLED: 'true'
+      AUTHENTICATION_APIKEY_USERS: hello@dify.ai
+      AUTHORIZATION_ADMINLIST_ENABLED: 'true'
+      AUTHORIZATION_ADMINLIST_USERS: hello@dify.ai
+      CLUSTER_HOSTNAME: node1
+      DEFAULT_VECTORIZER_MODULE: none
+      PERSISTENCE_DATA_PATH: /var/lib/weaviate
+      QUERY_DEFAULTS_LIMIT: '25'
+    image: semitechnologies/weaviate:1.19.0
+    networks:
+    - dify
+    restart: unless-stopped
+    volumes:
+    - ${APP_DATA_DIR}/data/data/weaviate:/var/lib/weaviate
+  web:
+    container_name: dify
+    environment:
+      APP_API_URL: ''
+      CONSOLE_API_URL: ''
+    image: langgenius/dify-web:0.15.8
+    networks:
+    - dify
+    restart: unless-stopped
+    x-runtipi:
+      is_main: true
+      internal_port: 80
+  worker:
+    container_name: dify-worker
+    depends_on:
+    - db
+    - redis
+    environment:
+      CELERY_BROKER_URL: redis://:difyai123456@redis:6379/1
+      DB_DATABASE: dify
+      DB_HOST: db
+      DB_PASSWORD: difyai123456
+      DB_PORT: '5432'
+      DB_USERNAME: postgres
+      LOG_LEVEL: INFO
+      MODE: worker
+      REDIS_DB: '0'
+      REDIS_HOST: redis
+      REDIS_PASSWORD: difyai123456
+      REDIS_PORT: '6379'
+      REDIS_USE_SSL: 'false'
+      SECRET_KEY: CHANGE_ME_SECRET_KEYFJLK7U
+      STORAGE_LOCAL_PATH: storage
+      STORAGE_TYPE: local
+      VECTOR_STORE: weaviate
+      WEAVIATE_API_KEY: WVF5YThaHlkYwhGUSmCRgsX3tD5ngdN8pkih
+      WEAVIATE_ENDPOINT: http://weaviate:8080
+    image: langgenius/dify-api:0.15.8
+    networks:
+    - ssrf_proxy_network
+    - dify
+    restart: unless-stopped
+    volumes:
+    - ${APP_DATA_DIR}/data/data/app/api/storage:/app/api/storage
+x-runtipi:
+  schema_version: 2

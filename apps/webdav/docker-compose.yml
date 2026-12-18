@@ -1,0 +1,25 @@
+services:
+  webdav:
+    command: []
+    container_name: webdav
+    cpu_shares: 90
+    environment:
+      GID: '1000'
+      PASSWORD: casaos
+      TZ: ${TZ}
+      UDI: '1000'
+      USERNAME: casaos
+    image: ugeek/webdav:amd64
+    labels:
+      icon: https://icon.casaos.io/main/all/webdav.png
+    privileged: false
+    restart: unless-stopped
+    volumes:
+    - source: /media/ZimaOS-HD/Media
+      target: /media
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 80
+x-runtipi:
+  schema_version: 2

@@ -1,0 +1,32 @@
+{
+  "name": "Maybe",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 21014,
+  "id": "maybe",
+  "tipi_version": 1,
+  "version": "0.6.0",
+  "categories": [
+    "finance"
+  ],
+  "description": "Maybe is a personal finance management application designed to help you track your expenses, income, and investments in one place. With an intuitive interface and powerful features, Maybe makes it easy to understand your financial situation and make informed decisions about your money.\n\n**Key Features:**\n- **Expense Tracking**: Easily log and categorize your expenses\n- **Income Management**: Track multiple income sources\n- **Investment Monitoring**: Keep an eye on your investments and their performance\n- **Budget Planning**: Create and maintain budgets to control your spending\n- **Financial Reports**: Generate detailed reports to understand your financial habits\n- **AI-Powered Insights**: Get personalized financial advice using AI technology\n\n**Use Cases:**\n- Personal budget management\n- Expense tracking and categorization\n- Investment portfolio monitoring\n- Financial goal setting and tracking\n- Cash flow analysis\n\n**Learn More:**\n- [Maybe GitHub Repository](https://github.com/maybe-finance/maybe)",
+  "short_desc": "Personal finance management application",
+  "author": "maybe-finance",
+  "source": "https://github.com/maybe-finance/maybe",
+  "form_fields": [
+    {
+      "type": "text",
+      "label": "OPENAI_ACCESS_TOKEN",
+      "env_variable": "OPENAI_ACCESS_TOKEN",
+      "required": false
+    }
+  ],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "created_at": 1796947964445,
+  "updated_at": 1796947964445,
+  "min_tipi_version": "4.5.0"
+}

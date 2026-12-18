@@ -1,0 +1,20 @@
+services:
+  beaverhabittracker:
+    container_name: beaverhabittracker
+    environment:
+      ENABLE_IOS_STANDALONE: 'True'
+      HABITS_STORAGE: USER_DISK
+      INDEX_HABIT_DATE_COLUMNS: '5'
+      TRUSTED_LOCAL_EMAIL: your@email.com
+    image: daya0576/beaverhabits:0.9.1
+    restart: unless-stopped
+    user: 1000:1000
+    volumes:
+    - source: ${APP_DATA_DIR}/data/
+      target: /app/.user
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 8080
+x-runtipi:
+  schema_version: 2

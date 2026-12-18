@@ -1,0 +1,26 @@
+{
+  "name": "oPodSync",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 21040,
+  "id": "opodsync",
+  "tipi_version": 1,
+  "version": "0.0.1",
+  "categories": [
+    "media"
+  ],
+  "description": "oPodSync is a podcast synchronization service that allows users to sync their podcast subscriptions and listening progress across multiple devices. It provides a server-side solution for managing podcast data and ensures that users can seamlessly switch between their devices.\n\n**Key Features:**\n- Sync podcast subscriptions\n- Track listening progress across devices\n- Web-based management interface\n- Support for multiple podcast clients\n- Centralized data storage\n- Easy setup and configuration\n\n**Learn More:**\n- [oPodSync GitHub Repo](https://github.com/kd2org/oPodSync)",
+  "short_desc": "Podcast synchronization service",
+  "author": "ganeshlab",
+  "source": "https://github.com/kd2org/oPodSync",
+  "website": "https://fossil.kd2.org/opodsync/",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "created_at": 1796947967946,
+  "updated_at": 1796947967946,
+  "min_tipi_version": "4.5.0"
+}

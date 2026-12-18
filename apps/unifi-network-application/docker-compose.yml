@@ -1,0 +1,63 @@
+configs:
+  init-mongo.js:
+    content: "db.getSiblingDB(\"unifi-db\").createUser({user: \"unifi\", pwd: \"pass\"\
+      , roles: [{role: \"dbOwner\", db: \"unifi-db\"}]}); \ndb.getSiblingDB(\"unifi-db_stat\"\
+      ).createUser({user: \"unifi\", pwd: \"pass\", roles: [{role: \"dbOwner\", db:\
+      \ \"unifi-db_stat\"}]});\n"
+networks:
+  unifi-bridge:
+    driver: bridge
+services:
+  unifi-db:
+    configs:
+    - source: init-mongo.js
+      target: /docker-entrypoint-initdb.d/init-mongo.js
+    container_name: unifi-db
+    environment:
+      PGID: '1000'
+      PUID: '1000'
+      TZ: ${TZ}
+    image: docker.io/mongo:3.6
+    networks:
+    - unifi-bridge
+    ports:
+    - 27018:27017/tcp
+    privileged: false
+    restart: unless-stopped
+    volumes:
+    - source: /DATA/AppData/unifi-db
+      target: /data/db
+      type: bind
+  unifi-network-application:
+    container_name: unifi-network-application
+    depends_on:
+      unifi-db:
+        condition: service_started
+        required: true
+    environment:
+      MONGO_DBNAME: unifi-db
+      MONGO_HOST: unifi-db
+      MONGO_PASS: pass
+      MONGO_PORT: '27017'
+      MONGO_USER: unifi
+      PGID: '1000'
+      PUID: '1000'
+      TZ: ${TZ}
+    image: lscr.io/linuxserver/unifi-network-application:latest
+    networks:
+    - unifi-bridge
+    ports:
+    - 3478:3478/udp
+    - 10001:10001/udp
+    - 8085:8080/tcp
+    privileged: false
+    restart: unless-stopped
+    volumes:
+    - source: /DATA/AppData/unifi-network-application
+      target: /config
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 8443
+x-runtipi:
+  schema_version: 2

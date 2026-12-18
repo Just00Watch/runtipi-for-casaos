@@ -1,0 +1,26 @@
+{
+  "name": "Upload Assistant",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 21036,
+  "id": "uploadassistant",
+  "tipi_version": 1,
+  "version": "4.9.0",
+  "categories": [
+    "media"
+  ],
+  "description": "Upload Assistant prepares and uploads releases to private trackers.\nIt reads MediaInfo or BDInfo, takes screenshots, builds descriptions,\ncreates the torrent and sends it to your torrent client.",
+  "short_desc": "Prepare and upload releases to private trackers",
+  "author": "wastaken7",
+  "source": "https://github.com/wastaken7/Upload-Assistant",
+  "website": "https://github.com/wastaken7/Upload-Assistant",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "created_at": 1796947966992,
+  "updated_at": 1796947966992,
+  "min_tipi_version": "4.5.0"
+}

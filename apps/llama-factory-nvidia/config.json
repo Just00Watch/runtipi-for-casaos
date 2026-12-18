@@ -1,0 +1,25 @@
+{
+  "name": "LLaMA Factory(Nvidia GPU)",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 18877,
+  "id": "llama-factory-nvidia",
+  "tipi_version": 1,
+  "version": "0.9.4",
+  "categories": [
+    "ai"
+  ],
+  "description": "LLaMA Factory is a comprehensive framework for fine-tuning Large Language Models (LLMs) with support for over 100 models. It provides a user-friendly web interface and powerful training methods including LoRA, QLoRA, and full-parameter training.\n\n**Key Features:**\n- Support for 100+ LLMs including LLaMA, Mistral, Qwen, and more\n- Multiple fine-tuning methods (LoRA, QLoRA, Full, Freeze)\n- Intuitive Web UI for easy model management\n- Built-in API server for model inference\n- Multi-GPU training support\n- Quantization and model export capabilities\n\n**Hardware Requirements:**\n- GPU: NVIDIA GPU with CUDA support required\n\n**Learn More:**\n- [GitHub Repository](https://github.com/hiyouga/LLaMA-Factory)\n- [Documentation](https://llamafactory.readthedocs.io/)",
+  "short_desc": "Unified LLM Fine-Tuning with 100+ Models",
+  "author": "hiyouga",
+  "source": "https://github.com/hiyouga/LLaMA-Factory",
+  "website": "https://llamafactory.readthedocs.io/",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64"
+  ],
+  "created_at": 1796947963827,
+  "updated_at": 1796947963827,
+  "min_tipi_version": "4.5.0"
+}

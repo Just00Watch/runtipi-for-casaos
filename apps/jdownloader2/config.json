@@ -1,0 +1,50 @@
+{
+  "name": "JDownloader2",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 21008,
+  "id": "jdownloader2",
+  "tipi_version": 1,
+  "version": "26.3.1",
+  "categories": [
+    "media"
+  ],
+  "description": "JDownloader is a free, open-source download management tool with a huge community that makes downloading as easy and fast as it should be. Users can start, stop or pause downloads, set bandwith limitations, auto-extract archives and much more. It's an easy-to-extend framework that can save hours of your valuable time every day!",
+  "short_desc": "Free & open-source download management tool",
+  "author": "jdownloader",
+  "source": "https://github.com/IceWhaleTech/CasaOS-AppStore",
+  "form_fields": [
+    {
+      "type": "text",
+      "label": "MYJDOWNLOADER_EMAIL",
+      "env_variable": "MYJDOWNLOADER_EMAIL",
+      "required": false
+    },
+    {
+      "type": "text",
+      "label": "MYJDOWNLOADER_PASSWORD",
+      "env_variable": "MYJDOWNLOADER_PASSWORD",
+      "required": false
+    },
+    {
+      "type": "text",
+      "label": "MYJDOWNLOADER_DEVICE_NAME",
+      "env_variable": "MYJDOWNLOADER_DEVICE_NAME",
+      "required": false
+    },
+    {
+      "type": "text",
+      "label": "JDOWNLOADER_HEADLESS",
+      "env_variable": "JDOWNLOADER_HEADLESS",
+      "required": false
+    }
+  ],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "created_at": 1796947963504,
+  "updated_at": 1796947963504,
+  "min_tipi_version": "4.5.0"
+}

@@ -1,0 +1,25 @@
+{
+  "name": "PocketBase",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 21024,
+  "id": "pocketbase",
+  "tipi_version": 1,
+  "version": "0.26.6",
+  "categories": [
+    "development"
+  ],
+  "description": "PocketBase is an open-source backend solution that combines a real-time database, authentication, file storage, and an admin dashboard into a single, portable executable.",
+  "short_desc": "Open Source realtime backend in 1 file",
+  "author": "Gani Georgiev",
+  "source": "https://github.com/pocketbase/pocketbase",
+  "website": "https://pocketbase.io",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64"
+  ],
+  "created_at": 1796947965414,
+  "updated_at": 1796947965414,
+  "min_tipi_version": "4.5.0"
+}

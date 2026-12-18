@@ -1,0 +1,23 @@
+services:
+  mariadb:
+    container_name: mariadb
+    environment:
+      MYSQL_DATABASE: casaos
+      MYSQL_PASSWORD: casaos
+      MYSQL_ROOT_PASSWORD: casaos
+      MYSQL_USER: casaos
+      PGID: '1000'
+      PUID: '1000'
+      REMOTE_SQL: ''
+      TZ: ${TZ}
+    image: linuxserver/mariadb:11.4.8
+    restart: unless-stopped
+    volumes:
+    - source: /DATA/AppData/mariadb/config
+      target: /config
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 3306
+x-runtipi:
+  schema_version: 2

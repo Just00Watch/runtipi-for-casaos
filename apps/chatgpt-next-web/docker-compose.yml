@@ -1,0 +1,17 @@
+services:
+  chatgpt-next-web:
+    container_name: chatgpt-next-web
+    environment:
+      BASE_URL: https://api.openai.com
+      CODE: ''
+      PGID: '1000'
+      PROXY_URL: ''
+      PUID: '1000'
+      TZ: ${TZ}
+    image: yidadaa/chatgpt-next-web:v2.16.1
+    restart: unless-stopped
+    x-runtipi:
+      is_main: true
+      internal_port: 3000
+x-runtipi:
+  schema_version: 2

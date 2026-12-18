@@ -1,0 +1,25 @@
+{
+  "name": "Langflow",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 17860,
+  "id": "langflow",
+  "tipi_version": 1,
+  "version": "1.9.3",
+  "categories": [
+    "ai"
+  ],
+  "description": "Langflow is a powerful, open-source UI designed specifically for building and debugging multi-agent and Retrieval-Augmented Generation (RAG) applications. It provides a visual, drag-and-drop interface that simplifies the process of creating complex AI workflows.\n\nThe system consists of two main components:\n- **Langflow**: The main application providing a visual interface for building AI workflows\n- **PostgreSQL**: A robust database system for storing application data and configurations\n\n**Key Features:**\n- Visual, drag-and-drop interface for building AI workflows\n- Support for multi-agent systems and RAG applications\n- Integrated debugging tools for testing and optimization\n- Persistent storage for workflows and configurations\n- Easy deployment with Docker containers\n\n**Learn More:**\n- [Langflow Official Website](https://www.langflow.org)\n- [Langflow GitHub Repository](https://github.com/langflow-ai/langflow)\n- [Documentation](https://docs.langflow.org)",
+  "short_desc": "Open-source UI for building and debugging multi-agent and RAG applications",
+  "author": "langflowai",
+  "source": "https://github.com/langflow-ai/langflow",
+  "website": "https://www.langflow.org",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64"
+  ],
+  "created_at": 1796947963941,
+  "updated_at": 1796947963941,
+  "min_tipi_version": "4.5.0"
+}

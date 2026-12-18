@@ -1,0 +1,26 @@
+{
+  "name": "Lucky",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 16601,
+  "id": "lucky",
+  "tipi_version": 1,
+  "version": "2.27.2",
+  "categories": [
+    "network"
+  ],
+  "description": "A powerful tool for port forwarding, reverse proxy, dynamic DNS, wake-on-LAN, IPv4 NAT traversal, webdav services, task scheduling, and automatic certificate management.",
+  "short_desc": "Powerful networking tool",
+  "author": "gdy666",
+  "source": "https://github.com/gdy666/lucky",
+  "website": "https://lucky666.cn/",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "created_at": 1796947964204,
+  "updated_at": 1796947964204,
+  "min_tipi_version": "4.5.0"
+}

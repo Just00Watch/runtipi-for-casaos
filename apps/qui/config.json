@@ -1,0 +1,26 @@
+{
+  "name": "Qui",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 7476,
+  "id": "qui",
+  "tipi_version": 1,
+  "version": "1.28.0",
+  "categories": [
+    "media"
+  ],
+  "description": "**One dashboard for all your qBittorrent instances.** Qui is a fast, modern web interface for qBittorrent. Instead of juggling several separate WebUI tabs, you connect every qBittorrent instance to Qui and manage them all from a single, responsive dashboard. It ships as a lightweight single binary, so it stays quick and resource-friendly even when you are watching thousands of torrents.\n\n**Automation and cross-seeding built in.** Built by the team behind autobrr, Qui goes well beyond basic torrent listing. It adds powerful rule-based automation, built-in cross-seeding that automatically finds and adds matching torrents across your trackers, scheduled backups with restore, and a clean multi-language interface. Point it at your Torznab-compatible indexers — such as Prowlarr or Jackett — to put cross-seeding on autopilot, then filter, search, and bulk-manage torrents across every instance at once.\n\n**Made for your private cloud.** Running Qui on a private cloud device like Zima keeps everything in one place on hardware you control. Pair it with your qBittorrent containers for local-network speeds, full ownership of your data, and a single tidy interface for your entire download stack — accessible from any device in your home.",
+  "short_desc": "Fast, modern web interface for qBittorrent",
+  "author": "autobrr",
+  "source": "https://github.com/autobrr/qui",
+  "website": "https://getqui.com",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "created_at": 1796947965695,
+  "updated_at": 1796947965695,
+  "min_tipi_version": "4.5.0"
+}

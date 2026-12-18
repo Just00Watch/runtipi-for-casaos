@@ -1,0 +1,27 @@
+services:
+  wallabag:
+    container_name: wallabag
+    environment:
+      SYMFONY__ENV__DOMAIN_NAME: http://<IP>:25661
+      SYMFONY__ENV__SERVER_NAME: Wallabag
+    healthcheck:
+      interval: 1m
+      test:
+      - CMD
+      - wget
+      - --no-verbose
+      - --tries=1
+      - --spider
+      - http://localhost/api/info
+      timeout: 3s
+    image: wallabag/wallabag:2.6.14
+    restart: unless-stopped
+    volumes:
+    - source: ${APP_DATA_DIR}/data/images
+      target: /var/www/wallabag/web/assets/images
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 80
+x-runtipi:
+  schema_version: 2

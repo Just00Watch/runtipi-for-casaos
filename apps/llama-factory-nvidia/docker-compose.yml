@@ -1,0 +1,15 @@
+services:
+  llama-factory-nvidia:
+    command:
+    - llamafactory-cli
+    - webui
+    container_name: llama-factory-nvidia
+    image: hiyouga/llamafactory:0.9.4
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    x-runtipi:
+      is_main: true
+      internal_port: 7860
+x-runtipi:
+  schema_version: 2

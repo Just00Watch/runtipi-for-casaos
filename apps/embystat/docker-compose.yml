@@ -1,0 +1,18 @@
+services:
+  embystat:
+    container_name: embystat
+    environment:
+      PGID: '1000'
+      PUID: '1000'
+      TZ: ${TZ}
+    image: linuxserver/embystat:0.2.0
+    restart: unless-stopped
+    volumes:
+    - source: /DATA/AppData/embystat/config
+      target: /config
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 6555
+x-runtipi:
+  schema_version: 2

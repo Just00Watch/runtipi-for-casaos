@@ -1,0 +1,25 @@
+services:
+  anaconda3:
+    command:
+    - /bin/bash
+    - -c
+    - conda install -c conda-forge jupyterlab -y --quiet && jupyter lab --notebook-dir=/opt/notebooks
+      --ip='*' --port=8888 --no-browser --allow-root
+    container_name: anaconda3
+    environment:
+      LANG: C.UTF-8
+      LC_ALL: C.UTF-8
+      PATH: /opt/conda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    image: continuumio/anaconda3:2024.10-1
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/LisonEvf/CasaOS-AppStore@main/Apps/Anaconda3/icon.svg
+    restart: unless-stopped
+    volumes:
+    - source: ${APP_DATA_DIR}/data/notebooks
+      target: /opt/notebooks
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 8888
+x-runtipi:
+  schema_version: 2

@@ -1,0 +1,26 @@
+{
+  "name": "CloudBeaver",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 8978,
+  "id": "cloudbeaver",
+  "tipi_version": 1,
+  "version": "26.0.5",
+  "categories": [
+    "development"
+  ],
+  "description": "CloudBeaver is a web-based database GUI tool which provides rich web interface. You can use it to manage PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, DB2, Firebird, H2, Trino.",
+  "short_desc": "Cloud Database Manager.",
+  "author": "dbeaver",
+  "source": "https://github.com/dbeaver/cloudbeaver",
+  "website": "https://dbeaver.com/download/cloudbeaver/",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "created_at": 1796947962016,
+  "updated_at": 1796947962016,
+  "min_tipi_version": "4.5.0"
+}

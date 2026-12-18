@@ -1,0 +1,38 @@
+networks:
+  deepseek-ocr-network:
+    driver: bridge
+services:
+  deepseek-ocr-backend:
+    container_name: deepseek-ocr-backend
+    environment:
+      API_HOST: 0.0.0.0
+      API_PORT: '8000'
+      BASE_SIZE: '1024'
+      CROP_MODE: 'true'
+      FRONTEND_PORT: '3000'
+      HF_HOME: /models
+      IMAGE_SIZE: '640'
+      MAX_UPLOAD_SIZE_MB: '100'
+      MODEL_NAME: deepseek-ai/DeepSeek-OCR
+    image: icewhaletech/deepseek-ocr-backend:v2.2.0
+    networks:
+    - deepseek-ocr-network
+    ports:
+    - 22523:8000/tcp
+    shm_size: 4g
+    volumes:
+    - ${APP_DATA_DIR}/data/models:/models
+    restart: unless-stopped
+  deepseek-ocr-frontend:
+    container_name: deepseek-ocr-nvidia
+    depends_on:
+    - deepseek-ocr-backend
+    image: icewhaletech/deepseek-ocr-frontend:v2.2.0
+    networks:
+    - deepseek-ocr-network
+    restart: unless-stopped
+    x-runtipi:
+      is_main: true
+      internal_port: 80
+x-runtipi:
+  schema_version: 2

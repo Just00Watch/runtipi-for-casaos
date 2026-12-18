@@ -1,0 +1,10 @@
+services:
+  adminer:
+    container_name: adminer
+    image: adminer:5.4.2
+    restart: unless-stopped
+    x-runtipi:
+      is_main: true
+      internal_port: 8080
+x-runtipi:
+  schema_version: 2

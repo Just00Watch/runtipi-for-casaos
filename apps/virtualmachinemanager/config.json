@@ -1,0 +1,26 @@
+{
+  "name": "Virtual Machine Manager",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 21037,
+  "id": "virtualmachinemanager",
+  "tipi_version": 1,
+  "version": "0.0.1",
+  "categories": [
+    "development"
+  ],
+  "description": "A GTK Broadway web UI for libvirt and virt-manager, to run virtual machines using QEMU/KVM.",
+  "short_desc": "A GTK Broadway web UI for libvirt and virt-manager.",
+  "author": "Red Hat",
+  "source": "https://github.com/m-bers/docker-virt-manager",
+  "website": "https://virt-manager.org",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "created_at": 1796947967121,
+  "updated_at": 1796947967121,
+  "min_tipi_version": "4.5.0"
+}

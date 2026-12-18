@@ -1,0 +1,29 @@
+services:
+  upload-assistant:
+    command:
+    - --webui
+    - 0.0.0.0:5000
+    container_name: uploadassistant
+    environment:
+      PGID: '1000'
+      PUID: '1000'
+      TZ: ${TZ}
+      UA_BROWSE_ROOTS: /data/torrents,/state/tmp
+      XDG_CONFIG_HOME: /state/config
+    image: ghcr.io/wastaken7/upload-assistant:v4.9
+    restart: unless-stopped
+    stop_grace_period: 15s
+    volumes:
+    - bind:
+        create_host_path: true
+      source: /DATA/AppData/upload-assistant
+      target: /state
+      type: bind
+    - source: ${ROOT_FOLDER_HOST}/media/data/downloads
+      target: /data/torrents
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 5000
+x-runtipi:
+  schema_version: 2

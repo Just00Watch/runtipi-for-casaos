@@ -1,0 +1,21 @@
+services:
+  snapdrop:
+    container_name: snapdrop
+    environment:
+      PGID: '1000'
+      PUID: '1000'
+      TZ: ${TZ}
+    image: linuxserver/snapdrop:version-eac78009
+    ports:
+    - 1026:443/tcp
+    privileged: false
+    restart: unless-stopped
+    volumes:
+    - source: ${APP_DATA_DIR}/data/config
+      target: /config
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 80
+x-runtipi:
+  schema_version: 2

@@ -1,0 +1,26 @@
+{
+  "name": "Smokeping",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 10280,
+  "id": "smokeping",
+  "tipi_version": 1,
+  "version": "2.9.0",
+  "categories": [
+    "network"
+  ],
+  "description": "keeps track of your network latency.",
+  "short_desc": "Free open source network performance monitoring tool",
+  "author": "Lazylibrarian Team",
+  "source": "https://github.com/oetiker/SmokePing",
+  "website": "https://oss.oetiker.ch/smokeping/",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "created_at": 1796947966162,
+  "updated_at": 1796947966162,
+  "min_tipi_version": "4.5.0"
+}

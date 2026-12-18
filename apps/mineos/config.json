@@ -1,0 +1,25 @@
+{
+  "name": "MineOS",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 8444,
+  "id": "mineos",
+  "tipi_version": 1,
+  "version": "1.2.2",
+  "categories": [
+    "media"
+  ],
+  "description": "MineOS is a server front-end to ease managing Minecraft administrative tasks. This iteration using Node.js aims to enhance previous MineOS scripts (Python-based), by leveraging the event-triggering, asyncronous model of Node.JS and websockets.",
+  "short_desc": "Free and easy to use Minecraft server management tool.",
+  "author": "hexparrot",
+  "source": "https://github.com/hexparrot/mineos-node",
+  "website": "https://www.mineos.net/",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64"
+  ],
+  "created_at": 1796947964512,
+  "updated_at": 1796947964512,
+  "min_tipi_version": "4.5.0"
+}

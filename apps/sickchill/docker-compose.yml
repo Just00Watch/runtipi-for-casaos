@@ -1,0 +1,24 @@
+services:
+  sickchill:
+    container_name: sickchill
+    environment:
+      PGID: '1000'
+      PUID: '1000'
+      TZ: ${TZ}
+    image: linuxserver/sickchill:2023.6.27
+    restart: unless-stopped
+    volumes:
+    - source: /DATA/AppData/sickchill/config
+      target: /config
+      type: bind
+    - source: ${ROOT_FOLDER_HOST}/media/data/downloads
+      target: /downloads
+      type: bind
+    - source: ${ROOT_FOLDER_HOST}/media/TV Shows
+      target: /tv
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 8081
+x-runtipi:
+  schema_version: 2

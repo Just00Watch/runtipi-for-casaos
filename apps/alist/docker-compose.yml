@@ -1,0 +1,14 @@
+services:
+  alist:
+    container_name: alist
+    image: xhofe/alist:v3.40.0
+    restart: unless-stopped
+    volumes:
+    - source: ${APP_DATA_DIR}/data/data
+      target: /opt/alist/data
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 5244
+x-runtipi:
+  schema_version: 2

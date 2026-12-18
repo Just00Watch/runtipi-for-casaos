@@ -1,0 +1,23 @@
+services:
+  nzbget:
+    container_name: nzbget
+    environment:
+      NZBGET_PASS: tegbzn6789
+      NZBGET_USER: nzbget
+      PGID: '1000'
+      PUID: '1000'
+      TZ: ${TZ}
+    image: linuxserver/nzbget:26.1.20260522
+    restart: unless-stopped
+    volumes:
+    - source: /DATA/AppData/nzbget/config
+      target: /config
+      type: bind
+    - source: ${ROOT_FOLDER_HOST}/media/data/downloads
+      target: /downloads
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 6789
+x-runtipi:
+  schema_version: 2

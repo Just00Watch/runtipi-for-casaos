@@ -1,0 +1,26 @@
+{
+  "name": "Logseq",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 3325,
+  "id": "logseq",
+  "tipi_version": 1,
+  "version": "0.10.10",
+  "categories": [
+    "utilities"
+  ],
+  "description": "A privacy-first, open-source platform for knowledge management and collaboration.",
+  "short_desc": "A privacy-first, open-source platform for knowledge management and collaboration.",
+  "author": "Logseq  Team",
+  "source": "https://github.com/logseq/logseq",
+  "website": "https://logseq.com/",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "created_at": 1796947964176,
+  "updated_at": 1796947964176,
+  "min_tipi_version": "4.5.0"
+}

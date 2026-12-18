@@ -1,0 +1,26 @@
+{
+  "name": "Dispatcharr",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 9191,
+  "id": "dispatcharr",
+  "tipi_version": 1,
+  "version": "0.29.0",
+  "categories": [
+    "media"
+  ],
+  "description": "Dispatcharr is an IPTV stream management platform for managing channels, streams, EPG data, VOD, and DVR functionality.",
+  "short_desc": "IPTV Stream Management and DVR",
+  "author": "Dispatcharr",
+  "source": "https://github.com/Dispatcharr/Dispatcharr",
+  "website": "https://dispatcharr.io",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "created_at": 1796947967782,
+  "updated_at": 1796947967782,
+  "min_tipi_version": "4.5.0"
+}

@@ -1,0 +1,17 @@
+services:
+  lucky:
+    environment:
+      TZ: ${TZ}
+    image: gdy666/lucky:2.27.2
+    privileged: false
+    restart: unless-stopped
+    volumes:
+    - source: /DATA/AppData/lucky
+      target: /goodluck
+      type: bind
+    container_name: lucky
+    x-runtipi:
+      is_main: true
+      internal_port: 80
+x-runtipi:
+  schema_version: 2

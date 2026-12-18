@@ -1,0 +1,26 @@
+{
+  "name": "MariaDB",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 3306,
+  "id": "mariadb",
+  "tipi_version": 1,
+  "version": "11.4.8",
+  "categories": [
+    "development"
+  ],
+  "description": "MariaDB Server is one of the most popular open source relational databases. It’s made by the original developers of MySQL and guaranteed to stay open source. It is part of most cloud offerings and the default in most Linux distributions.\n\nIt is built upon the values of performance, stability, and openness, and MariaDB Foundation ensures contributions will be accepted on technical merit. Recent new functionality includes advanced clustering with Galera Cluster 4, compatibility features with Oracle Database and Temporal Data Tables, allowing one to query the data as it stood at any point in the past.",
+  "short_desc": "MariaDB Server is one of the most popular database servers in the world. It's made by the original developers ",
+  "author": "MariaDB Foundation",
+  "source": "https://github.com/MariaDB/server",
+  "website": "https://mariadb.org/",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "created_at": 1796947964373,
+  "updated_at": 1796947964373,
+  "min_tipi_version": "4.5.0"
+}

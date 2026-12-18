@@ -1,0 +1,25 @@
+{
+  "name": "OpenHands",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 13333,
+  "id": "openhands",
+  "tipi_version": 1,
+  "version": "0.59.0",
+  "categories": [
+    "ai"
+  ],
+  "description": "OpenHands is an open-source AI-powered coding assistant that provides developers with intelligent code completion, generation, and debugging capabilities. It runs in a sandboxed environment to ensure security and isolation while allowing access to various development tools and resources.\n\n**Key Features:**\n- AI-powered code completion and generation\n- Interactive debugging and error resolution\n- Support for multiple programming languages\n- Secure sandboxed execution environment\n- Customizable runtime configurations\n- Integration with Docker for containerized workflows\n\n**Learn More:**\n- [OpenHands Official Website](https://www.all-hands.dev)\n- [OpenHands GitHub Repository](https://github.com/All-Hands-AI/OpenHands)\n- [Documentation](https://docs.all-hands.dev)",
+  "short_desc": "Open-source AI-powered coding assistant",
+  "author": "All-Hands-AI",
+  "source": "https://github.com/All-Hands-AI/OpenHands",
+  "website": "https://www.openhands.dev/",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64"
+  ],
+  "created_at": 1796947965050,
+  "updated_at": 1796947965050,
+  "min_tipi_version": "4.5.0"
+}

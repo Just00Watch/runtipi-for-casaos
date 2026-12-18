@@ -1,0 +1,12 @@
+services:
+  index-tts-nvidia:
+    container_name: index-tts-nvidia
+    environment:
+      NVIDIA_VISIBLE_DEVICES: all
+    image: icewhaletech/index-tts:2.0
+    restart: unless-stopped
+    x-runtipi:
+      is_main: true
+      internal_port: 7860
+x-runtipi:
+  schema_version: 2

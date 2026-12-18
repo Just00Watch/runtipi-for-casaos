@@ -1,0 +1,26 @@
+{
+  "name": "Downtify",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 8582,
+  "id": "downtify",
+  "tipi_version": 1,
+  "version": "2.7.0",
+  "categories": [
+    "media"
+  ],
+  "description": "With Downtify you can download Spotify musics containing album art, track names, album title and other metadata about the songs. Just copy the Spotify link, whether it's a single song, an album, etc. As soon as your downloads are complete you will be notified!",
+  "short_desc": "Download Spotify music with album art and metadata",
+  "author": "Henrique Sebastião",
+  "source": "https://github.com/henriquesebastiao/downtify",
+  "website": "https://downtify.henriquesebastiao.com",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "created_at": 1796947962478,
+  "updated_at": 1796947962478,
+  "min_tipi_version": "4.5.0"
+}

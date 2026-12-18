@@ -1,0 +1,22 @@
+services:
+  v2raya:
+    container_name: v2raya
+    image: mzz2017/v2raya:v2.2.7.5
+    privileged: true
+    restart: unless-stopped
+    volumes:
+    - read_only: true
+      source: /lib/modules
+      target: /lib/modules
+      type: bind
+    - source: /etc/resolv.conf
+      target: /etc/resolv.conf
+      type: bind
+    - source: ${APP_DATA_DIR}/data
+      target: /etc/v2raya
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 80
+x-runtipi:
+  schema_version: 2

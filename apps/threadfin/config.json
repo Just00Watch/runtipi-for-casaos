@@ -1,0 +1,25 @@
+{
+  "name": "Threadfin",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 34400,
+  "id": "threadfin",
+  "tipi_version": 1,
+  "version": "1.2.37",
+  "categories": [
+    "media"
+  ],
+  "description": "Threadfin is a M3U proxy server for Plex, Emby, Jellyfin and any client and provider which supports the .TS and .M3U8 (HLS) streaming formats.",
+  "short_desc": "M3U proxy server",
+  "author": "jdownloader",
+  "source": "https://github.com/Threadfin/Threadfin",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "created_at": 1796947966609,
+  "updated_at": 1796947966609,
+  "min_tipi_version": "4.5.0"
+}

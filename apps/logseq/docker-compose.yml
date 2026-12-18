@@ -1,0 +1,23 @@
+services:
+  logseq:
+    container_name: logseq
+    environment:
+      PGID: '1000'
+      PUID: '1000'
+    image: correctroad/logseq:v0.10.10
+    ports:
+    - 12315:12315/tcp
+    privileged: true
+    restart: unless-stopped
+    volumes:
+    - source: /DATA/AppData/logseq/config
+      target: /config
+      type: bind
+    - source: /DATA/Documents/Notes
+      target: /notes
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 3000
+x-runtipi:
+  schema_version: 2

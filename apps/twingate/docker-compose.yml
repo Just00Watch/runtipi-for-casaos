@@ -1,0 +1,21 @@
+services:
+  twingate-connector:
+    command:
+    - /connectord
+    container_name: twingate
+    cpu_shares: 90
+    environment:
+      TWINGATE_ACCESS_TOKEN: ''
+      TWINGATE_LABEL_HOSTNAME: ${HOSTNAME}
+      TWINGATE_NETWORK: ''
+      TWINGATE_REFRESH_TOKEN: ''
+    image: twingate/connector:1
+    privileged: false
+    restart: unless-stopped
+    sysctls:
+      net.ipv4.ping_group_range: 0 2147483647
+    x-runtipi:
+      is_main: true
+      internal_port: 80
+x-runtipi:
+  schema_version: 2

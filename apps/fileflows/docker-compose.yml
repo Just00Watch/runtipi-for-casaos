@@ -1,0 +1,38 @@
+services:
+  fileflows:
+    container_name: fileflows
+    devices:
+    - /dev/dri:/dev/dri
+    environment:
+      PGID: '1000'
+      PUID: '1000'
+      TZ: ${TZ}
+    hostname: fileflows
+    image: revenz/fileflows:stable
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/FileFlows/icon.svg
+    restart: unless-stopped
+    volumes:
+    - source: ${APP_DATA_DIR}/data/data
+      target: /app/Data
+      type: bind
+    - source: ${APP_DATA_DIR}/data/logs
+      target: /app/Logs
+      type: bind
+    - source: ${APP_DATA_DIR}/data/common
+      target: /app/common
+      type: bind
+    - source: ${APP_DATA_DIR}/data/temp
+      target: /temp
+      type: bind
+    - source: ${ROOT_FOLDER_HOST}/media
+      target: /Media
+      type: bind
+    - source: /var/run/docker.sock
+      target: /var/run/docker.sock
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 5000
+x-runtipi:
+  schema_version: 2

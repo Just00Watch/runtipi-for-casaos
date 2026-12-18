@@ -1,0 +1,25 @@
+{
+  "name": "Anaconda3",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 8888,
+  "id": "anaconda3",
+  "tipi_version": 1,
+  "version": "2024.10-1",
+  "categories": [
+    "ai"
+  ],
+  "description": "Your machine learning Env work with Jupyter Lab",
+  "short_desc": "Your machine learning Env work with Jupyter Lab",
+  "author": "LisonEvf",
+  "source": "https://github.com/anaconda/docker-images",
+  "website": "https://www.anaconda.com",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64"
+  ],
+  "created_at": 1796947961625,
+  "updated_at": 1796947961625,
+  "min_tipi_version": "4.5.0"
+}

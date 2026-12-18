@@ -1,0 +1,24 @@
+{
+  "name": "TurboDiffusion(Nvidia GPU)",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 27860,
+  "id": "turbodiffusion-nvidia",
+  "tipi_version": 1,
+  "version": "2026.03.12",
+  "categories": [
+    "ai"
+  ],
+  "description": "TurboDiffusion is an accelerated text-to-video generation framework based on the Latent Consistency Model (LCM). It leverages various TurboWan2 models to rapidly generate high-quality videos from text descriptions. The framework supports both image and video generation and provides optimized checkpoints for different GPU configurations.\n\n**Key Features:**\n- Ultra-fast video and image generation\n- Intuitive Gradio WebUI\n- Optimized for different GPU configurations\n- Quantized and unquantized checkpoints\n- Flexible model configuration\n\n**Hardware Requirements:**\n- Recommended: RTX 3090 or above\n- GPU VRAM: > 30 GB\n- System RAM: > 40 GB\n- CUDA-compatible NVIDIA drivers\n\n**Learn More:**\n- [TurboDiffusion GitHub](https://github.com/thu-ml/TurboDiffusion)",
+  "short_desc": "An accelerated video generation framework that speeds up end-to-end diffusion while preserving video quality",
+  "author": "thu-ml",
+  "source": "https://github.com/thu-ml/TurboDiffusion",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64"
+  ],
+  "created_at": 1796947966701,
+  "updated_at": 1796947966701,
+  "min_tipi_version": "4.5.0"
+}

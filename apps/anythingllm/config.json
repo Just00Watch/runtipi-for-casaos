@@ -1,0 +1,25 @@
+{
+  "name": "AnythingLLM",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 3051,
+  "id": "anythingllm",
+  "tipi_version": 1,
+  "version": "1.14.2",
+  "categories": [
+    "ai"
+  ],
+  "description": "AnythingLLM is the easiest to use, all-in-one AI application that can do RAG, AI Agents, and much more with no code or infrastructure headaches.",
+  "short_desc": "The all-in-one AI application.",
+  "author": "Mintplex Labs",
+  "source": "https://github.com/Mintplex-Labs/anything-llm",
+  "website": "https://anythingllm.com",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64"
+  ],
+  "created_at": 1796947961663,
+  "updated_at": 1796947961663,
+  "min_tipi_version": "4.5.0"
+}

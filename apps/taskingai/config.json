@@ -1,0 +1,26 @@
+{
+  "name": "TaskingAI",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 21034,
+  "id": "taskingai",
+  "tipi_version": 1,
+  "version": "0.3.0",
+  "categories": [
+    "ai"
+  ],
+  "description": "The developer-friendly cloud platform for building and running LLM agents for AI-native applications.",
+  "short_desc": "The developer-friendly cloud platform for building and running LLM agents for AI-native applications.",
+  "author": "TaskingAI Team",
+  "source": "https://github.com/TaskingAI/TaskingAI",
+  "website": "https://docs.tasking.ai/",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "created_at": 1796947966480,
+  "updated_at": 1796947966480,
+  "min_tipi_version": "4.5.0"
+}

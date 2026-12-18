@@ -1,0 +1,26 @@
+{
+  "name": "Frigate",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 8971,
+  "id": "frigate",
+  "tipi_version": 1,
+  "version": "0.17.2",
+  "categories": [
+    "automation"
+  ],
+  "description": "Frigate is an open-source network video recorder (NVR) with real-time AI object detection. It provides local, private camera recording, event review, snapshots, and live viewing through a web interface.",
+  "short_desc": "Monitor your security cameras with locally processed AI",
+  "author": "Frigate",
+  "source": "https://github.com/blakeblackshear/frigate",
+  "website": "https://frigate.video/",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "created_at": 1796947962826,
+  "updated_at": 1796947962826,
+  "min_tipi_version": "4.5.0"
+}

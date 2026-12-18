@@ -1,0 +1,19 @@
+services:
+  copyparty:
+    container_name: copyparty
+    image: icewhaletech/copyparty:1.20.13
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    volumes:
+    - source: ${APP_DATA_DIR}/data/w
+      target: /w
+      type: bind
+    - source: ${APP_DATA_DIR}/data/confg
+      target: /cfg
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 3923
+x-runtipi:
+  schema_version: 2

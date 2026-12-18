@@ -1,0 +1,26 @@
+{
+  "name": "Jenkins CI/CD",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 21010,
+  "id": "jenkin",
+  "tipi_version": 1,
+  "version": "2.569.0",
+  "categories": [
+    "development"
+  ],
+  "description": "A server for creating pipelines for Jenkins continuous integration and delivery.",
+  "short_desc": "Jenkins Continuous Integration and Delivery server.",
+  "author": "bepp-boop",
+  "source": "https://github.com/jenkinsci/jenkins",
+  "website": "https://www.jenkins.io/",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "created_at": 1796947963656,
+  "updated_at": 1796947963656,
+  "min_tipi_version": "4.5.0"
+}

@@ -1,0 +1,14 @@
+services:
+  opodsync:
+    container_name: opodsync
+    image: ganeshlab/opodsync:latest
+    volumes:
+    - source: ${APP_DATA_DIR}/data
+      target: /var/www/server/data
+      type: bind
+    restart: unless-stopped
+    x-runtipi:
+      is_main: true
+      internal_port: 8080
+x-runtipi:
+  schema_version: 2

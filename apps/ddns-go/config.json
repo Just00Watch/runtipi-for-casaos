@@ -1,0 +1,25 @@
+{
+  "name": "ddns-go",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 21003,
+  "id": "ddns-go",
+  "tipi_version": 1,
+  "version": "6.17.1",
+  "categories": [
+    "network"
+  ],
+  "description": "A simple and easy-to-use DDNS tool. Automatically updates domain name resolution to your public IP (supports Alibaba Cloud, Tencent Cloud, Dnspod, Cloudflare, Callback, Huawei Cloud, Baidu Cloud, Porkbun, GoDaddy, and Google Domain).\n\nDeploy DDNS-go on Zima, and you can bind the public IP of your Zima device to your domain name. This way, you can access your Zima device via the domain name while you are away.",
+  "short_desc": "Simple and easy to use DDNS",
+  "author": "jeessy2",
+  "source": "https://github.com/jeessy2/ddns-go",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "created_at": 1796947962277,
+  "updated_at": 1796947962277,
+  "min_tipi_version": "4.5.0"
+}

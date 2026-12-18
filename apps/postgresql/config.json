@@ -1,0 +1,26 @@
+{
+  "name": "PostgreSQL",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 5432,
+  "id": "postgresql",
+  "tipi_version": 1,
+  "version": "17.4.0",
+  "categories": [
+    "development"
+  ],
+  "description": "PostgreSQL is a powerful, open source object-relational database system with over 35 years of active development that has earned it a strong reputation for reliability, feature robustness, and performance.\n\nPostgreSQL is a highly stable database backed by more than 20 years of development by the open-source community.\n\nPostgreSQL is used as a primary database for many web applications as well as mobile and analytics applications.",
+  "short_desc": "PostgreSQL is an advanced, enterprise-class, and open-source relational database system. PostgreSQL supports b",
+  "author": "PostgreSQL Global Dev't Group",
+  "source": "https://github.com/postgres/postgres",
+  "website": "https://www.postgresql.org",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "created_at": 1796947965465,
+  "updated_at": 1796947965465,
+  "min_tipi_version": "4.5.0"
+}

@@ -1,0 +1,15 @@
+services:
+  myspeed:
+    container_name: myspeed
+    image: germannewsmaker/myspeed:1.0.9
+    privileged: false
+    restart: unless-stopped
+    volumes:
+    - source: ${APP_DATA_DIR}/data/data
+      target: /myspeed/data
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 5216
+x-runtipi:
+  schema_version: 2

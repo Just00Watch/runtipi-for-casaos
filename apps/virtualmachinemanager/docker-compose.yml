@@ -1,0 +1,23 @@
+services:
+  virt-manager:
+    container_name: virtualmachinemanager
+    environment:
+      DARK_MODE: 'false'
+      HOSTS: '[''qemu:///system'']'
+    image: mber5/virt-manager:latest
+    restart: unless-stopped
+    volumes:
+    - source: /var/run/libvirt/libvirt-sock
+      target: /var/run/libvirt/libvirt-sock
+      type: bind
+    - source: /var/lib/libvirt
+      target: /var/lib/libvirt
+      type: bind
+    - source: ${ROOT_FOLDER_HOST}/media/data/downloads
+      target: /DATA/Downloads
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 80
+x-runtipi:
+  schema_version: 2

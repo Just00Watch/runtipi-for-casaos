@@ -1,0 +1,22 @@
+services:
+  hermes:
+    command:
+    - gateway
+    - run
+    container_name: hermes
+    environment:
+      HERMES_DASHBOARD: '1'
+      HERMES_DASHBOARD_INSECURE: '1'
+    image: nousresearch/hermes-agent:v2026.6.5
+    ports:
+    - 8642:8642/tcp
+    restart: unless-stopped
+    volumes:
+    - source: ${APP_DATA_DIR}/data/
+      target: /opt/data
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 9119
+x-runtipi:
+  schema_version: 2

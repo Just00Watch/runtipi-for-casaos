@@ -1,0 +1,22 @@
+services:
+  stremio:
+    container_name: stremio
+    devices:
+    - /dev/dri:/dev/dri
+    environment:
+      NO_CORS: '1'
+      AUTO_SERVER_URL: '1'
+    image: tsaridas/stremio-docker:v1.3.4
+    ports:
+    - 11470:11470/tcp
+    privileged: false
+    restart: unless-stopped
+    volumes:
+    - source: ${APP_DATA_DIR}/data/config
+      target: /root/.stremio-server
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 8080
+x-runtipi:
+  schema_version: 2

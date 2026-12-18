@@ -1,0 +1,21 @@
+services:
+  openhands:
+    container_name: openhands
+    environment:
+      SANDBOX_RUNTIME_CONTAINER_IMAGE: ghcr.io/all-hands-ai/runtime:main-nikolaik
+      WORKSPACE_MOUNT_PATH: /DATA/AppData/openhands/workspace
+    extra_hosts:
+    - host.docker.internal:host-gateway
+    image: ghcr.io/all-hands-ai/openhands:0.59
+    stdin_open: true
+    tty: true
+    volumes:
+    - /var/run/docker.sock:/var/run/docker.sock
+    - ${APP_DATA_DIR}/data/openhands:/.openhands
+    - ${APP_DATA_DIR}/data/workspace:/opt/workspace_base
+    restart: unless-stopped
+    x-runtipi:
+      is_main: true
+      internal_port: 13333
+x-runtipi:
+  schema_version: 2

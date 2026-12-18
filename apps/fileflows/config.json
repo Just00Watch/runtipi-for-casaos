@@ -1,0 +1,26 @@
+{
+  "name": "FileFlows",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 19200,
+  "id": "fileflows",
+  "tipi_version": 1,
+  "version": "0.0.1",
+  "categories": [
+    "media"
+  ],
+  "description": "Save storage space with efficient file processing.\n\nFileFlows lets you monitor and process any file type with custom flows. Videos, audio, images, archives, comics, eBooks—you name it!",
+  "short_desc": "File processing made easy!",
+  "author": "FileFlows",
+  "source": "https://fileflows.com/",
+  "website": "https://fileflows.com/",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "created_at": 1796947962651,
+  "updated_at": 1796947962651,
+  "min_tipi_version": "4.5.0"
+}

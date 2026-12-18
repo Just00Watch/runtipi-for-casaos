@@ -1,0 +1,24 @@
+services:
+  handbrake:
+    container_name: handbrake
+    image: jlesage/handbrake:v26.03.3
+    privileged: true
+    restart: unless-stopped
+    volumes:
+    - source: /DATA
+      target: /storage
+      type: bind
+    - source: ${APP_DATA_DIR}/data/watch
+      target: /watch
+      type: bind
+    - source: ${ROOT_FOLDER_HOST}/media
+      target: /output
+      type: bind
+    - source: ${APP_DATA_DIR}/data/config
+      target: /config
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 5800
+x-runtipi:
+  schema_version: 2

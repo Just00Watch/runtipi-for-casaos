@@ -1,0 +1,26 @@
+{
+  "name": "DeepSeekHarness",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 21004,
+  "id": "deepseekharness",
+  "tipi_version": 1,
+  "version": "0.1.0",
+  "categories": [
+    "ai"
+  ],
+  "description": "DeepSeek Harness (dsh) is an open-source agent harness developed by DeepSeek AI.",
+  "short_desc": "DeepSeek Harness “Everything is a Plugin“.",
+  "author": "DeepSeek",
+  "source": "https://github.com/deepseek-ai/deepseek-harness",
+  "website": "https://www.deepseek.com",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "created_at": 1796947962396,
+  "updated_at": 1796947962396,
+  "min_tipi_version": "4.5.0"
+}

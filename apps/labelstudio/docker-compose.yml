@@ -1,0 +1,18 @@
+services:
+  label-studio:
+    environment:
+      PGID: '1000'
+      PUID: '1000'
+      TZ: ${TZ}
+    image: heartexlabs/label-studio:1.23.0
+    restart: unless-stopped
+    volumes:
+    - source: ${APP_DATA_DIR}/data/data
+      target: /label-studio/data
+      type: bind
+    container_name: labelstudio
+    x-runtipi:
+      is_main: true
+      internal_port: 8080
+x-runtipi:
+  schema_version: 2

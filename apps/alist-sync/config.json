@@ -1,0 +1,25 @@
+{
+  "name": "Alist-Sync",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 52441,
+  "id": "alist-sync",
+  "tipi_version": 1,
+  "version": "1.1.5",
+  "categories": [
+    "utilities"
+  ],
+  "description": "Alist-Sync is a storage synchronization tool based on the Web interface. It can achieve data synchronization and mutual backup among multiple network disks, and also has practical functions such as multi-task management, scheduled synchronization and difference handling.",
+  "short_desc": "An Alist storage synchronization tool based on the Web interface.",
+  "author": "xjxjin",
+  "source": "https://github.com/xjxjin/alist-sync",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "created_at": 1796947961583,
+  "updated_at": 1796947961583,
+  "min_tipi_version": "4.5.0"
+}

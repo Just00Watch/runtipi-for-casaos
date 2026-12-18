@@ -1,0 +1,17 @@
+services:
+  dispatcharr:
+    container_name: dispatcharr
+    environment:
+      CELERY_BROKER_URL: redis://localhost:6379/0
+      DISPATCHARR_ENV: aio
+      DISPATCHARR_LOG_LEVEL: info
+      REDIS_HOST: localhost
+    image: ghcr.io/dispatcharr/dispatcharr:0.29.0
+    restart: unless-stopped
+    volumes:
+    - ${APP_DATA_DIR}/data/data:/data
+    x-runtipi:
+      is_main: true
+      internal_port: 9191
+x-runtipi:
+  schema_version: 2

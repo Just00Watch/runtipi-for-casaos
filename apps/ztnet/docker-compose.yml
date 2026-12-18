@@ -1,0 +1,50 @@
+networks:
+  ztnet-network:
+    driver: bridge
+    ipam:
+      config:
+      - subnet: 172.31.255.0/29
+      driver: default
+services:
+  ztnet:
+    container_name: ztnet
+    depends_on:
+    - ztnet-postgres
+    environment:
+      NEXTAUTH_SECRET: mn6vor005ncgnu9iuqxn8bg
+      NEXTAUTH_URL: http://0.0.0.0:3050
+      NEXTAUTH_URL_INTERNAL: http://ztnet:3000
+      POSTGRES_DB: ztnet
+      POSTGRES_HOST: ztnet-postgres
+      POSTGRES_PASSWORD: ztnetbl5hbv98wl89x9v
+      POSTGRES_PORT: '5432'
+      POSTGRES_USER: ztnet
+      ZT_ADDR: http://172.17.0.1:9993
+    image: sinamics/ztnet:0.7.18
+    networks:
+    - ztnet-network
+    restart: unless-stopped
+    volumes:
+    - source: /var/lib/zerotier-one
+      target: /var/lib/zerotier-one
+      type: bind
+    working_dir: /app
+    x-runtipi:
+      is_main: true
+      internal_port: 3000
+  ztnet-postgres:
+    container_name: ztnet-postgres
+    environment:
+      POSTGRES_DB: ztnet
+      POSTGRES_PASSWORD: ztnetbl5hbv98wl89x9v
+      POSTGRES_USER: ztnet
+    image: postgres:15.2-alpine
+    networks:
+    - ztnet-network
+    restart: unless-stopped
+    volumes:
+    - source: ${APP_DATA_DIR}/data/postgres-data
+      target: /var/lib/postgresql/data
+      type: bind
+x-runtipi:
+  schema_version: 2

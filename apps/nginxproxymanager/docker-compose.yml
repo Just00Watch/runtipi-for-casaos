@@ -1,0 +1,20 @@
+services:
+  nginxproxymanager:
+    container_name: nginxproxymanager
+    image: jc21/nginx-proxy-manager:2.13.5
+    ports:
+    - 1024:80/tcp
+    - 1025:443/tcp
+    restart: unless-stopped
+    volumes:
+    - source: ${APP_DATA_DIR}/data/data
+      target: /data
+      type: bind
+    - source: ${APP_DATA_DIR}/data/etc/letsencrypt
+      target: /etc/letsencrypt
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 81
+x-runtipi:
+  schema_version: 2

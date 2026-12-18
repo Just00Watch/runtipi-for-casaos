@@ -1,0 +1,18 @@
+services:
+  filedrop:
+    container_name: filedrop
+    environment:
+      PGID: '1000'
+      PUID: '1000'
+      TZ: ${TZ}
+    image: noecl/filedrop:1.0.1
+    restart: unless-stopped
+    volumes:
+    - source: /DATA/AppData/filedrop/data
+      target: /var/file_drop_files
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 8000
+x-runtipi:
+  schema_version: 2

@@ -1,0 +1,135 @@
+networks:
+  default:
+    driver: bridge
+    name: project-nomad_default
+services:
+  admin:
+    container_name: projectnomad
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      APP_KEY: project-nomad-change-this-app-key
+      DB_DATABASE: nomad
+      DB_HOST: mysql
+      DB_PASSWORD: nomad_change_this_password
+      DB_PORT: '3306'
+      DB_SSL: 'false'
+      DB_USER: nomad_user
+      DISABLE_COMPRESSION: 'false'
+      HOST: 0.0.0.0
+      LOG_LEVEL: info
+      NODE_ENV: production
+      NOMAD_STORAGE_PATH: /DATA/AppData/projectnomad/storage
+      PORT: '8080'
+      REDIS_HOST: redis
+      REDIS_PORT: '6379'
+      TZ: ${TZ}
+      URL: http://localhost:8080
+    extra_hosts:
+    - host.docker.internal:host-gateway
+    healthcheck:
+      interval: 30s
+      retries: 3
+      start_period: 120s
+      test:
+      - CMD
+      - curl
+      - -f
+      - http://localhost:8080/api/health
+      timeout: 10s
+    image: ghcr.io/crosstalk-solutions/project-nomad:1.35.1
+    networks:
+    - default
+    restart: unless-stopped
+    volumes:
+    - source: ${APP_DATA_DIR}/data/storage
+      target: /app/storage
+      type: bind
+    - source: /var/run/docker.sock
+      target: /var/run/docker.sock
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 8080
+  disk-collector:
+    container_name: nomad_disk_collector
+    image: ghcr.io/crosstalk-solutions/project-nomad-disk-collector:latest
+    networks:
+    - default
+    restart: unless-stopped
+    volumes:
+    - bind:
+        propagation: rslave
+      read_only: true
+      source: /
+      target: /host
+      type: bind
+    - source: ${APP_DATA_DIR}/data/storage
+      target: /storage
+      type: bind
+  dozzle:
+    container_name: nomad_dozzle
+    environment:
+      DOZZLE_ENABLE_ACTIONS: 'false'
+      DOZZLE_ENABLE_SHELL: 'false'
+    image: amir20/dozzle:v10.0.7
+    networks:
+    - default
+    ports:
+    - 10000:8080/tcp
+    restart: unless-stopped
+    volumes:
+    - read_only: true
+      source: /var/run/docker.sock
+      target: /var/run/docker.sock
+      type: bind
+  mysql:
+    container_name: nomad_mysql
+    environment:
+      MYSQL_DATABASE: nomad
+      MYSQL_PASSWORD: nomad_change_this_password
+      MYSQL_ROOT_PASSWORD: nomad_change_this_root_password
+      MYSQL_USER: nomad_user
+      TZ: ${TZ}
+    healthcheck:
+      interval: 10s
+      retries: 30
+      start_period: 60s
+      test:
+      - CMD
+      - mysqladmin
+      - ping
+      - -h
+      - 127.0.0.1
+      timeout: 10s
+    image: mysql:8.0.45
+    networks:
+    - default
+    restart: unless-stopped
+    volumes:
+    - source: ${APP_DATA_DIR}/data/mysql
+      target: /var/lib/mysql
+      type: bind
+  redis:
+    container_name: nomad_redis
+    healthcheck:
+      interval: 10s
+      retries: 5
+      test:
+      - CMD
+      - redis-cli
+      - ping
+      timeout: 5s
+    image: redis:7.4.8-alpine
+    networks:
+    - default
+    restart: unless-stopped
+    volumes:
+    - source: ${APP_DATA_DIR}/data/redis
+      target: /data
+      type: bind
+x-runtipi:
+  schema_version: 2

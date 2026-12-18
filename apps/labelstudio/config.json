@@ -1,0 +1,26 @@
+{
+  "name": "Label Studio",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 21011,
+  "id": "labelstudio",
+  "tipi_version": 1,
+  "version": "1.23.0",
+  "categories": [
+    "ai"
+  ],
+  "description": "Label Studio is an open source data labeling tool. It lets you label data types like audio, text, images, videos, and time series with a simple and straightforward UI and export to various model formats. It can be used to prepare raw data or improve existing training data to get more accurate ML models.",
+  "short_desc": "Label Studio is an open source data labeling tool. It lets you label data types like audio, text, images, vide",
+  "author": "Yidadaa",
+  "source": "https://github.com/HumanSignal/label-studio",
+  "website": "https://labelstud.io/",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "created_at": 1796947963867,
+  "updated_at": 1796947963867,
+  "min_tipi_version": "4.5.0"
+}

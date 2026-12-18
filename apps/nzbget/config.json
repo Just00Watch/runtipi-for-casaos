@@ -1,0 +1,26 @@
+{
+  "name": "Nzbget",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 6789,
+  "id": "nzbget",
+  "tipi_version": 1,
+  "version": "26.1.20260522",
+  "categories": [
+    "media"
+  ],
+  "description": "NZBGet can run on almost any device - classic PC, NAS, media player, SAT-receiver, WLAN-router, etc. The download area provides precompiled binaries for Windows, macOS, Linux (compatible with many CPUs and platform variants), FreeBSD and Android. For other platforms the program can be compiled from sources.",
+  "short_desc": "Efficient Usenet downloader",
+  "author": "Nzbget Team",
+  "source": "https://github.com/nzbgetcom/nzbget",
+  "website": "https://nzbget.com",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "created_at": 1796947964770,
+  "updated_at": 1796947964770,
+  "min_tipi_version": "4.5.0"
+}

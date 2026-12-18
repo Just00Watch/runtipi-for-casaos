@@ -1,0 +1,37 @@
+networks:
+  langflow-net:
+    driver: bridge
+services:
+  langflow:
+    container_name: langflow
+    depends_on:
+    - langflow-postgres
+    environment:
+      LANGFLOW_DATABASE_URL: postgresql://langflow:langflow@langflow-postgres:5432/langflow
+      LANGFLOW_CONFIG_DIR: /app/langflow
+    image: langflowai/langflow:1.9.3
+    networks:
+    - langflow-net
+    user: 0:0
+    volumes:
+    - ${APP_DATA_DIR}/data/backend:/app/langflow
+    restart: unless-stopped
+    x-runtipi:
+      is_main: true
+      internal_port: 7860
+  langflow-postgres:
+    container_name: langflow-postgress
+    environment:
+      POSTGRES_USER: langflow
+      POSTGRES_PASSWORD: langflow
+      POSTGRES_DB: langflow
+    image: postgres:16
+    networks:
+    - langflow-net
+    volumes:
+    - source: ${APP_DATA_DIR}/data/postgres
+      target: /var/lib/postgresql/data
+      type: bind
+    restart: unless-stopped
+x-runtipi:
+  schema_version: 2

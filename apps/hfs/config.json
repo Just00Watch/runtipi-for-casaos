@@ -1,0 +1,26 @@
+{
+  "name": "HFS",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 8082,
+  "id": "hfs",
+  "tipi_version": 1,
+  "version": "3.3.4",
+  "categories": [
+    "utilities"
+  ],
+  "description": "HFS is an HTTP file server with uploads, downloads, user accounts, permissions,\na virtual file system and plugins. Manage it through the Admin panel and share\nfiles with users through the web interface.\nThis installation starts with a dedicated empty shared folder. To share an\nexisting folder, change the host path of the /shares volume in app settings.",
+  "short_desc": "Share files through your browser",
+  "author": "rejetto",
+  "source": "https://github.com/rejetto/hfs",
+  "website": "https://rejetto.com/hfs/",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "created_at": 1796947962945,
+  "updated_at": 1796947962945,
+  "min_tipi_version": "4.5.0"
+}

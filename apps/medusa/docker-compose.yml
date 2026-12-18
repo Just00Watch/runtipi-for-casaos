@@ -1,0 +1,23 @@
+services:
+  medusa:
+    container_name: medusa
+    environment:
+      TZ: ${TZ}
+    image: pymedusa/medusa:master
+    privileged: false
+    restart: unless-stopped
+    volumes:
+    - source: ${APP_DATA_DIR}/data
+      target: /config
+      type: bind
+    - source: ${APP_DATA_DIR}/data/Downloads/Television
+      target: /downloads
+      type: bind
+    - source: ${APP_DATA_DIR}/data/Media/Television
+      target: /tv
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 8081
+x-runtipi:
+  schema_version: 2

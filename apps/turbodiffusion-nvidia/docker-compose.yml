@@ -1,0 +1,27 @@
+services:
+  turbodiffusion:
+    command:
+    - python
+    - turbodiffusion/app_gradio.py
+    container_name: turbodiffusion-nvidia
+    environment:
+      CUDA_HOME: /usr/local/cuda
+      MODEL_PATHS: /workspace/TurboDiffusion/checkpoints_host,/workspace/TurboDiffusion/checkpoints
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility,video
+      NVIDIA_VISIBLE_DEVICES: all
+      PYTHONPATH: /workspace/TurboDiffusion/turbodiffusion
+    image: icewhaletech/turbodiffusion:20260312
+    restart: unless-stopped
+    volumes:
+    - source: ${APP_DATA_DIR}/data/models
+      target: /workspace/TurboDiffusion/checkpoints_host
+      type: bind
+    - source: ${APP_DATA_DIR}/data/outputs
+      target: /workspace/TurboDiffusion/outputs
+      type: bind
+    working_dir: /workspace/TurboDiffusion
+    x-runtipi:
+      is_main: true
+      internal_port: 7860
+x-runtipi:
+  schema_version: 2

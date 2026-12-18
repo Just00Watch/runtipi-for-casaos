@@ -1,0 +1,24 @@
+{
+  "name": "Motioneye",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 8765,
+  "id": "motioneye",
+  "tipi_version": 1,
+  "version": "0.44.0",
+  "categories": [
+    "automation"
+  ],
+  "description": "motionEye is a web-based frontend for motion. Check out the wiki for more details. Changelog is available on the releases page. https://github.com/motioneye-project/motioneye",
+  "short_desc": "A web frontend for the motion daemon.",
+  "author": "Motioneye",
+  "source": "https://github.com/motioneye-project/motioneye",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64"
+  ],
+  "created_at": 1796947964555,
+  "updated_at": 1796947964555,
+  "min_tipi_version": "4.5.0"
+}

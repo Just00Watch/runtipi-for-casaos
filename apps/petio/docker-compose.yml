@@ -1,0 +1,39 @@
+networks:
+  petio-network:
+    driver: bridge
+services:
+  mongo:
+    container_name: petio-mongo
+    environment:
+      PGID: '1000'
+      PUID: '1000'
+      TZ: ${TZ}
+    hostname: mongo
+    image: mongo:4.4.22
+    networks:
+    - petio-network
+    restart: unless-stopped
+  petio:
+    container_name: petio
+    depends_on:
+    - mongo
+    environment:
+      PGID: '1000'
+      PUID: '1000'
+      TZ: ${TZ}
+    image: ghcr.io/petio-team/petio@sha256:1c5a9276a844f4284601cbe332905864950545ebdeaad74bacb9097ea4f4b333
+    networks:
+    - petio-network
+    restart: unless-stopped
+    volumes:
+    - source: /DATA/AppData/petio/config
+      target: /app/api/config
+      type: bind
+    - source: /DATA/AppData/petio/logs
+      target: /app/logs
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 7777
+x-runtipi:
+  schema_version: 2

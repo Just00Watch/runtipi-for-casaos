@@ -1,0 +1,21 @@
+services:
+  llamacpp:
+    container_name: llama-cpp
+    devices:
+    - /dev/dri:/dev/dri
+    environment:
+      LLAMA_ARG_N_GPU_LAYERS: '999'
+      LLAMA_ARG_CONTEXT_SIZE: '8192'
+    image: ghcr.io/ggml-org/llama.cpp:server
+    restart: unless-stopped
+    volumes:
+    - bind:
+        create_host_path: true
+      source: ${APP_DATA_DIR}/data/models
+      target: /models
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 8080
+x-runtipi:
+  schema_version: 2

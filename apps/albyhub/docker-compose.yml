@@ -1,0 +1,26 @@
+services:
+  albyhub:
+    command: []
+    container_name: albyhub
+    environment:
+      LOG_EVENTS: 'True'
+      PGID: '1000'
+      PUID: '1000'
+      TZ: ${TZ}
+      UMASK: '002'
+      WORK_DIR: /data/albyhub
+    image: ghcr.io/getalby/hub:v1.22.2
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/getAlby/hub@master/frontend/public/icon-512.png
+    privileged: false
+    restart: unless-stopped
+    stop_grace_period: 1m
+    volumes:
+    - source: ${APP_DATA_DIR}/data/data
+      target: /data
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 8080
+x-runtipi:
+  schema_version: 2

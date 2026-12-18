@@ -1,0 +1,28 @@
+networks:
+  mineos: null
+services:
+  mineos:
+    container_name: mineos
+    environment:
+      SERVER_PORT: '8443'
+      USER_NAME: mc
+      USER_PASSWORD: root
+      USER_UID: '1000'
+      USE_HTTPS: 'true'
+    image: hexparrot/mineos:latest
+    networks:
+    - mineos
+    ports:
+    - 25566:25565/tcp
+    - 25567:25565/udp
+    restart: unless-stopped
+    stop_grace_period: 10m
+    volumes:
+    - /var/games/mineos/minecraft:/var/games/minecraft
+    x-runtipi:
+      is_main: true
+      internal_port: 8444
+volumes:
+  mineos_data: null
+x-runtipi:
+  schema_version: 2

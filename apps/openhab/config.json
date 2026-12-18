@@ -1,0 +1,26 @@
+{
+  "name": "OpenHAB",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 21018,
+  "id": "openhab",
+  "tipi_version": 1,
+  "version": "5.1.4",
+  "categories": [
+    "automation"
+  ],
+  "description": "The open Home Automation Bus (openHAB, pronounced ˈəʊpənˈhæb) is an open source, technology agnostic home automation platform which runs as the center of your smart home! Its ability to integrate a multitude of other devices and systems. openHAB includes other home automation systems, (smart) devices and other technologies into a single solution. To provide a uniform user interface and a common approach to automation rules across the entire system, regardless of the number of manufacturers and sub-systems involved. Giving you the most flexible tool available to make almost any home automation wish come true; if you can think it, odds are that you can implement it with openHAB.",
+  "short_desc": "Empowering the smart home",
+  "author": "openHAB",
+  "source": "https://github.com/openhab/openhab-distro",
+  "website": "https://www.openhab.org",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "created_at": 1796947964983,
+  "updated_at": 1796947964983,
+  "min_tipi_version": "4.5.0"
+}

@@ -1,0 +1,26 @@
+{
+  "name": "Etherpad",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 9001,
+  "id": "etherpad",
+  "tipi_version": 1,
+  "version": "3.1.0",
+  "categories": [
+    "utilities"
+  ],
+  "description": "Etherpad is a real-time collaborative document editor where multiple people can edit the same pad simultaneously, with every change synchronized instantly and colour-coded per author.\nSelf-hosted, open source, and fully under your control, it is perfect for meeting notes, brainstorming, shared writing, and lightweight knowledge capture.\nIt ships with a built-in admin panel, a plugin ecosystem of 250+ add-ons, native DOCX/PDF/Markdown import & export, and multi-architecture container support (amd64 + arm64).\n\n**Main Features:**\n- Real-time collaborative editing with instant sync\n- Per-author colour coding for clear writing attribution\n- Built-in admin panel and a plugin ecosystem with 250+ add-ons\n- Native DOCX, PDF, and Markdown import & export\n- Open source, self-hosted deployment with amd64 and arm64 support\n\n**Learn More:**\n- [Etherpad Official Website](https://etherpad.org/)\n- [Etherpad GitHub](https://github.com/ether/etherpad)\n- [Etherpad Documentation](https://docs.etherpad.org/)",
+  "short_desc": "Real-time collaborative document editor",
+  "author": "Etherpad Foundation",
+  "source": "https://github.com/ether/etherpad",
+  "website": "https://etherpad.org/",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "created_at": 1796947962612,
+  "updated_at": 1796947962612,
+  "min_tipi_version": "4.5.0"
+}

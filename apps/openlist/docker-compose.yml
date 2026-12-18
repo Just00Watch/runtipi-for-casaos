@@ -1,0 +1,18 @@
+services:
+  openlist:
+    container_name: openlist
+    environment:
+      OPENLIST_ADMIN_PASSWORD: casaos
+      UMASK: '022'
+    image: openlistteam/openlist:v4.2.2
+    restart: unless-stopped
+    user: 999:1000
+    volumes:
+    - source: ${APP_DATA_DIR}/data/data
+      target: /opt/openlist/data
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 5244
+x-runtipi:
+  schema_version: 2

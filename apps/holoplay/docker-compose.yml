@@ -1,0 +1,11 @@
+services:
+  holoplay:
+    container_name: holoplay
+    image: spout8301/holoplay:1.12.3
+    privileged: true
+    restart: unless-stopped
+    x-runtipi:
+      is_main: true
+      internal_port: 3000
+x-runtipi:
+  schema_version: 2

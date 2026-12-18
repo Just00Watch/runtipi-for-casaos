@@ -1,0 +1,26 @@
+{
+  "name": "Chatbot UI",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 3080,
+  "id": "chatbotui",
+  "tipi_version": 1,
+  "version": "0.0.1",
+  "categories": [
+    "ai"
+  ],
+  "description": "Chatbot UI is an open source chat UI for AI models.",
+  "short_desc": "Open source chat UI for AI models",
+  "author": "Mckay Wrigley",
+  "source": "https://github.com/mckaywrigley/chatbot-ui",
+  "website": "https://www.chatbotui.com",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "created_at": 1796947961986,
+  "updated_at": 1796947961986,
+  "min_tipi_version": "4.5.0"
+}

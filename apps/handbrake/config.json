@@ -1,0 +1,25 @@
+{
+  "name": "handbrake",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 5800,
+  "id": "handbrake",
+  "tipi_version": 1,
+  "version": "26.3.3",
+  "categories": [
+    "media"
+  ],
+  "description": "Handbrake is a Docker-based application for video transcoding and compression, offering powerful and flexible multimedia processing across multiple platforms.",
+  "short_desc": "Liberate your videos and unleash infinite possibilities.",
+  "author": "self",
+  "source": "https://github.com/jlesage/docker-handbrake",
+  "website": "https://handbrake.fr",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64"
+  ],
+  "created_at": 1796947962980,
+  "updated_at": 1796947962980,
+  "min_tipi_version": "4.5.0"
+}

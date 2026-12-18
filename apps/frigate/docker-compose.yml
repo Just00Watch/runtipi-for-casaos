@@ -1,0 +1,32 @@
+services:
+  frigate:
+    container_name: frigate
+    devices:
+    - /dev/dri/renderD128:/dev/dri/renderD128
+    image: ghcr.io/blakeblackshear/frigate:0.17.2
+    ports:
+    - 8554:8554/tcp
+    - 8555:8555/tcp
+    - 8556:8555/udp
+    privileged: true
+    restart: unless-stopped
+    shm_size: 512mb
+    stop_grace_period: 30s
+    tmpfs:
+    - /tmp/cache:size=1000000000
+    volumes:
+    - read_only: true
+      source: /etc/localtime
+      target: /etc/localtime
+      type: bind
+    - source: ${APP_DATA_DIR}/data/config
+      target: /config
+      type: bind
+    - source: ${ROOT_FOLDER_HOST}/media
+      target: /media/frigate
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 8971
+x-runtipi:
+  schema_version: 2

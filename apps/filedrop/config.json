@@ -1,0 +1,25 @@
+{
+  "name": "FileDrop",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 21005,
+  "id": "filedrop",
+  "tipi_version": 1,
+  "version": "1.0.1",
+  "categories": [
+    "utilities"
+  ],
+  "description": "FileDrop is a self-hosted file sharing service that allows you to easily share files with family, friends, or colleagues. It's been designed to be easy to use and light on resources.",
+  "short_desc": "FileDrop is a free, open source file sharing service",
+  "author": "Noé Favier (noe.favier@outlook.com)",
+  "source": "https://github.com/IceWhaleTech/CasaOS-AppStore",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "created_at": 1796947962683,
+  "updated_at": 1796947962683,
+  "min_tipi_version": "4.5.0"
+}

@@ -1,0 +1,16 @@
+services:
+  alist-sync:
+    container_name: alist-sync
+    environment:
+      TZ: ${TZ}
+    image: xjxjin/alist-sync:1.1.5
+    restart: unless-stopped
+    volumes:
+    - source: ${APP_DATA_DIR}/data/data
+      target: /app/data
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 52441
+x-runtipi:
+  schema_version: 2

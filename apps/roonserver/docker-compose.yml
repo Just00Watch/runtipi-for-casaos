@@ -1,0 +1,39 @@
+services:
+  roonserver:
+    cap_add:
+    - SYS_ADMIN
+    - DAC_READ_SEARCH
+    container_name: roonserver
+    devices:
+    - /dev/dri:/dev/dri
+    environment:
+      ROON_INSTALL_BRANCH: production
+      TZ: ${TZ}
+    group_add:
+    - audio
+    image: ghcr.io/roonlabs/roonserver:1.0.8
+    logging:
+      driver: local
+    restart: unless-stopped
+    security_opt:
+    - apparmor:unconfined
+    - label:disable
+    volumes:
+    - source: ${APP_DATA_DIR}/data/Roon
+      target: /Roon
+      type: bind
+    - source: ${ROOT_FOLDER_HOST}/media/Music
+      target: /Music
+      type: bind
+    - source: ${APP_DATA_DIR}/data/RoonBackups
+      target: /RoonBackups
+      type: bind
+    - read_only: true
+      source: /run/udev
+      target: /run/udev
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 80
+x-runtipi:
+  schema_version: 2

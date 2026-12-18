@@ -1,0 +1,20 @@
+services:
+  anythingllm:
+    cap_add:
+    - SYS_ADMIN
+    container_name: anythingllm
+    environment:
+      STORAGE_DIR: /app/server/storage
+    extra_hosts:
+    - host.docker.internal:host-gateway
+    image: mintplexlabs/anythingllm
+    restart: unless-stopped
+    volumes:
+    - source: /DATA/AppData/anythingllm/storage
+      target: /app/server/storage
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 3001
+x-runtipi:
+  schema_version: 2

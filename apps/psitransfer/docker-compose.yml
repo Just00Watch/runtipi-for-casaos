@@ -1,0 +1,16 @@
+services:
+  psitransfer:
+    container_name: psitransfer
+    environment:
+      PSITRANSFER_ADMIN_PASS: secret
+    image: psitrax/psitransfer:v2.4.1
+    restart: unless-stopped
+    volumes:
+    - source: ${APP_DATA_DIR}/data/data
+      target: /data
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 3000
+x-runtipi:
+  schema_version: 2

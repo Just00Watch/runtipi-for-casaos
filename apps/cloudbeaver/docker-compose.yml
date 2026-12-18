@@ -1,0 +1,15 @@
+services:
+  cloudbeaver:
+    container_name: cloudbeaver
+    image: dbeaver/cloudbeaver:26.0.5
+    privileged: false
+    restart: unless-stopped
+    volumes:
+    - source: ${APP_DATA_DIR}/data/workspace
+      target: /opt/cloudbeaver/workspace
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 8978
+x-runtipi:
+  schema_version: 2

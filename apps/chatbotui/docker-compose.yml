@@ -1,0 +1,14 @@
+services:
+  chatbot-ui:
+    container_name: chatbotui
+    environment:
+      PGID: '1000'
+      PUID: '1000'
+      TZ: ${TZ}
+    image: ghcr.io/mckaywrigley/chatbot-ui:main
+    restart: unless-stopped
+    x-runtipi:
+      is_main: true
+      internal_port: 3000
+x-runtipi:
+  schema_version: 2

@@ -1,0 +1,25 @@
+{
+  "name": "HoloPlay",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 21007,
+  "id": "holoplay",
+  "tipi_version": 1,
+  "version": "1.12.3",
+  "categories": [
+    "media"
+  ],
+  "description": "HoloPlay is a web based self-hosted using Invidious API for listening Youtube audio source.",
+  "short_desc": "A web app to listen Youtube audio source.",
+  "author": "Stéphane Richin",
+  "source": "https://github.com/stephane-r/HoloPlay",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "created_at": 1796947963151,
+  "updated_at": 1796947963151,
+  "min_tipi_version": "4.5.0"
+}

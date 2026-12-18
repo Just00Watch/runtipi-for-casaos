@@ -1,0 +1,27 @@
+services:
+  rdtclient:
+    command: []
+    container_name: rdtclient
+    cpu_shares: 50
+    environment:
+      PGID: '1000'
+      PUID: '1000'
+      TZ: ${TZ}
+      UMASK: '002'
+    image: rogerfar/rdtclient:2.0.136
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/RDTClient/icon.svg
+    privileged: false
+    restart: unless-stopped
+    volumes:
+    - source: ${ROOT_FOLDER_HOST}/media/data/downloads
+      target: /data/downloads
+      type: bind
+    - source: ${APP_DATA_DIR}/data/db
+      target: /data/db
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 6500
+x-runtipi:
+  schema_version: 2

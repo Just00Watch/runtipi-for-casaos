@@ -1,0 +1,237 @@
+networks:
+  weknora-network:
+    driver: bridge
+services:
+  app:
+    container_name: weknora-app
+    depends_on:
+      weknora-docreader:
+        condition: service_healthy
+      weknora-postgres:
+        condition: service_healthy
+      weknora-redis:
+        condition: service_started
+    environment:
+      OTEL_EXPORTER_OTLP_ENDPOINT: jaeger:4317
+      OTEL_SERVICE_NAME: WeKnora
+      OTEL_TRACES_EXPORTER: otlp
+      OTEL_METRICS_EXPORTER: none
+      OTEL_LOGS_EXPORTER: none
+      OTEL_PROPAGATORS: tracecontext,baggage
+      QDRANT_HOST: qdrant
+      QDRANT_PORT: '6334'
+      QDRANT_COLLECTION: weknora_embeddings
+      QDRANT_API_KEY: ''
+      QDRANT_USE_TLS: 'false'
+      MINIO_ENDPOINT: minio:9000
+      MINIO_ACCESS_KEY_ID: minioadmin
+      MINIO_SECRET_ACCESS_KEY: minioadmin
+      MINIO_BUCKET_NAME: weknora
+      GIN_MODE: release
+      DISABLE_REGISTRATION: 'false'
+      DB_DRIVER: postgres
+      DB_HOST: weknora-postgres
+      DB_PORT: '5432'
+      DB_USER: postgres
+      DB_PASSWORD: postgres123!@#
+      DB_NAME: WeKnora
+      TZ: ${TZ}
+      RETRIEVE_DRIVER: postgres
+      DOCREADER_ADDR: weknora-docreader:50051
+      STORAGE_TYPE: minio
+      LOCAL_STORAGE_BASE_DIR: /data/files
+      AUTO_RECOVER_DIRTY: 'true'
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+      STREAM_MANAGER_TYPE: redis
+      REDIS_ADDR: weknora-redis:6379
+      REDIS_PASSWORD: redis123!@#
+      REDIS_DB: '0'
+      REDIS_PREFIX: '"stream:"'
+      TENANT_AES_KEY: weknorarag-api-key-secret-secret
+      CONCURRENCY_POOL_SIZE: '5'
+      JWT_SECRET: weknora-jwt-secret
+      MAX_FILE_SIZE_MB: '50'
+    extra_hosts:
+    - host.docker.internal:host-gateway
+    healthcheck:
+      interval: 30s
+      retries: 3
+      start_period: 60s
+      test:
+      - CMD
+      - curl
+      - -f
+      - http://localhost:8080/health
+      timeout: 10s
+    image: wechatopenai/weknora-app:v0.2.14
+    networks:
+    - weknora-network
+    restart: unless-stopped
+    volumes:
+    - source: ${APP_DATA_DIR}/data/files
+      target: /data/files
+      type: bind
+  jaeger:
+    container_name: weknora-jaeger
+    environment:
+      COLLECTOR_OTLP_ENABLED: 'true'
+      COLLECTOR_ZIPKIN_HOST_PORT: :9411
+    image: jaegertracing/all-in-one:1.76.0
+    networks:
+    - weknora-network
+    ports:
+    - 46831:6831/udp
+    - 46832:6832/udp
+    - 45778:5778/tcp
+    - 16686:16686/tcp
+    - 44317:4317/tcp
+    - 44318:4318/tcp
+    - 14250:14250/tcp
+    - 14268:14268/tcp
+    - 49411:9411/tcp
+    restart: unless-stopped
+    volumes:
+    - source: ${APP_DATA_DIR}/data/jaeger
+      target: /var/lib/jaeger
+      type: bind
+  minio:
+    command:
+    - server
+    - /data
+    - --console-address
+    - :9001
+    container_name: weknora-minio
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    healthcheck:
+      interval: 30s
+      retries: 3
+      test:
+      - CMD
+      - curl
+      - -f
+      - http://localhost:9000/minio/health/live
+      timeout: 20s
+    image: minio/minio:RELEASE.2025-09-07T16-13-09Z
+    networks:
+    - weknora-network
+    ports:
+    - 19000:9000/tcp
+    - 19001:9001/tcp
+    restart: unless-stopped
+    volumes:
+    - source: ${APP_DATA_DIR}/data/minio-data
+      target: /data
+      type: bind
+  neo4j:
+    container_name: weknora-neo4j
+    environment:
+      NEO4J_AUTH: neo4j/password
+      NEO4J_apoc_export_file_enabled: 'true'
+      NEO4J_apoc_import_file_enabled: 'true'
+      NEO4J_apoc_import_file_use__neo4j__config: 'true'
+      NEO4JLABS_PLUGINS: '["apoc"]'
+    image: neo4j:2025.10.1
+    networks:
+    - weknora-network
+    ports:
+    - 47474:7474/tcp
+    - 47687:7687/tcp
+    profiles:
+    - neo4j
+    - full
+    restart: unless-stopped
+    volumes:
+    - source: ${APP_DATA_DIR}/data/neo4j-data
+      target: /data
+      type: bind
+  qdrant:
+    container_name: weknora-qdrant
+    image: qdrant/qdrant:v1.16.2
+    networks:
+    - weknora-network
+    ports:
+    - 46333:6333/tcp
+    - 46334:6334/tcp
+    profiles:
+    - qdrant
+    - full
+    restart: unless-stopped
+    volumes:
+    - source: ${APP_DATA_DIR}/data/storage
+      target: /qdrant/storage
+      type: bind
+  weknora:
+    container_name: weknora
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      MAX_FILE_SIZE_MB: '50'
+    image: wechatopenai/weknora-ui:v0.2.14
+    networks:
+    - weknora-network
+    restart: unless-stopped
+    x-runtipi:
+      is_main: true
+      internal_port: 80
+  weknora-docreader:
+    container_name: weknora-docreader
+    environment:
+      MAX_FILE_SIZE_MB: '50'
+      MINIO_ENDPOINT: minio:9000
+      MINIO_ACCESS_KEY_ID: minioadmin
+      MINIO_SECRET_ACCESS_KEY: minioadmin
+      MINIO_BUCKET_NAME: weknora
+    extra_hosts:
+    - host.docker.internal:host-gateway
+    healthcheck:
+      interval: 30s
+      retries: 3
+      start_period: 60s
+      test:
+      - CMD
+      - grpc_health_probe
+      - -addr=:50051
+      timeout: 10s
+    image: wechatopenai/weknora-docreader:v0.2.14
+    networks:
+    - weknora-network
+    restart: unless-stopped
+  weknora-postgres:
+    container_name: weknora-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres123!@#
+      POSTGRES_DB: WeKnora
+    healthcheck:
+      interval: 10s
+      retries: 3
+      start_period: 30s
+      test:
+      - CMD-SHELL
+      - pg_isready -U postgres
+      timeout: 10s
+    image: paradedb/paradedb:v0.18.9-pg17
+    networks:
+    - weknora-network
+    restart: unless-stopped
+    stop_grace_period: 1m
+    volumes:
+    - source: ${APP_DATA_DIR}/data/data
+      target: /var/lib/postgresql/data
+      type: bind
+  weknora-redis:
+    command:
+    - redis-server
+    - --requirepass redis123!@#
+    - --appendonly
+    - true
+    container_name: weknora-redis
+    image: redis:7.0-alpine
+    networks:
+    - weknora-network
+    restart: unless-stopped
+x-runtipi:
+  schema_version: 2

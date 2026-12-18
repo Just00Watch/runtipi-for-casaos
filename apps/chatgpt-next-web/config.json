@@ -1,0 +1,26 @@
+{
+  "name": "ChatGPT Next Web",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 21001,
+  "id": "chatgpt-next-web",
+  "tipi_version": 1,
+  "version": "2.16.1",
+  "categories": [
+    "ai"
+  ],
+  "description": "An intelligent chat application based on ChatGPT, supports fast deployment, Markdown, beautiful UI, fluid response, privacy and security, and allows customization of preset roles for quick creation, sharing, and debugging of personalized conversations.",
+  "short_desc": "A well-designed cross-platform ChatGPT UI.",
+  "author": "Yidadaa",
+  "source": "https://github.com/ChatGPTNextWeb/NextChat",
+  "website": "https://nextchat.club",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "created_at": 1796947961957,
+  "updated_at": 1796947961957,
+  "min_tipi_version": "4.5.0"
+}

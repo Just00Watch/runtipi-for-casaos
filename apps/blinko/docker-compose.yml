@@ -1,0 +1,58 @@
+networks:
+  blinko-net:
+    driver: bridge
+services:
+  blinko:
+    container_name: blinko
+    depends_on:
+      blinko-postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://postgres:JWD9bxUR7Um9PaGg7FQZ@blinko-postgres:5432/postgres
+      NEXTAUTH_SECRET: 22PhaGVvvBTEC5E5G+U+5O1xqdmuzZKzjLeDMvdvB7I=
+      NEXTAUTH_URL: http://localhost:1111
+      NEXT_PUBLIC_BASE_URL: http://localhost:1111
+      NODE_ENV: production
+    image: blinkospace/blinko:1.8.7
+    logging:
+      options:
+        max-file: '3'
+        max-size: 10m
+    networks:
+    - blinko-net
+    restart: unless-stopped
+    volumes:
+    - source: ${APP_DATA_DIR}/data/blinko_data
+      target: /app/.blinko
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 1111
+  blinko-postgres:
+    container_name: blinko-postgres
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_PASSWORD: JWD9bxUR7Um9PaGg7FQZ
+      POSTGRES_USER: postgres
+      TZ: ${TZ}
+    healthcheck:
+      interval: 5s
+      retries: 5
+      test:
+      - CMD
+      - pg_isready
+      - -U
+      - postgres
+      - -d
+      - postgres
+      timeout: 10s
+    image: postgres:14
+    networks:
+    - blinko-net
+    restart: unless-stopped
+    volumes:
+    - source: ${APP_DATA_DIR}/data/postgres_data
+      target: /var/lib/postgresql/data
+      type: bind
+x-runtipi:
+  schema_version: 2

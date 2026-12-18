@@ -1,0 +1,33 @@
+{
+  "name": "Twingate",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 21035,
+  "id": "twingate",
+  "tipi_version": 1,
+  "version": "1.0.0",
+  "categories": [
+    "network"
+  ],
+  "description": "It's a connector for Twingate\".",
+  "short_desc": "Twingate Connector for CasaOS",
+  "author": "Twingate",
+  "source": "https://www.twingate.com",
+  "website": "https://www.twingate.com",
+  "form_fields": [
+    {
+      "type": "text",
+      "label": "HOSTNAME",
+      "env_variable": "HOSTNAME",
+      "required": false
+    }
+  ],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "created_at": 1796947966816,
+  "updated_at": 1796947966816,
+  "min_tipi_version": "4.5.0"
+}

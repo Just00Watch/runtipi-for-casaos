@@ -1,0 +1,25 @@
+{
+  "name": "gateway-go",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 34323,
+  "id": "gateway-go",
+  "tipi_version": 1,
+  "version": "2.0.12",
+  "categories": [
+    "network"
+  ],
+  "description": "A fast reverse proxy to help you expose a local server behind a NAT or firewall to your client, remote access all your casaos/zimaos apps.\n\nUse OpenIoTHub to scan the following QR code add a gateway,then add host,add casaos/zimaos host's web page port,finally, enjoy remote control",
+  "short_desc": "A third-party client for casaos and zimaOS, remote access management interface, remote access to installed app",
+  "author": "iotserv",
+  "source": "https://github.com/OpenIoTHub/gateway-go",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "created_at": 1796947962840,
+  "updated_at": 1796947962840,
+  "min_tipi_version": "4.5.0"
+}

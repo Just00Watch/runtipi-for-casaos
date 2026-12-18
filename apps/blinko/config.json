@@ -1,0 +1,26 @@
+{
+  "name": "Blinko",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 21000,
+  "id": "blinko",
+  "tipi_version": 1,
+  "version": "1.8.7",
+  "categories": [
+    "utilities"
+  ],
+  "description": "Blinko is an open-source personal knowledge management and information recording platform, focused on providing users with a lightweight, efficient, and scalable note-taking and knowledge organization experience. Through modular design and a modern technology stack, it enables users to quickly capture ideas, organize knowledge, and build their own information system.\n\nThe project emphasizes simplicity and customizability, supporting flexible combinations of various content types (text, tags, links, etc.), while its clear structured design helps users efficiently retrieve and connect information. Blinko also provides excellent extensibility, making it easy for developers to customize and enhance functionality according to their needs.\n\nIn practical use, Blinko balances usability and functionality, offering a smooth experience for daily note-taking, knowledge accumulation, or project document management - an ideal knowledge tool for long-term personal growth.\n\n**Main features:**\n\n- Lightweight note system for quick content recording and editing\n- Tags and structured organization to improve information retrieval efficiency\n- Support for multiple content types (text, links, etc.)\n- Extensible architecture for custom functionality and plugin development\n- Clean interface design focused on content rather than complex operations\n\n**Learn more:**\n\n- [Blinko GitHub](https://github.com/blinkospace/blinko)",
+  "short_desc": "Blinko is an AI-powered card note-taking project. Designed for individuals who want to quickly capture and org",
+  "author": "blinkospace",
+  "source": "https://github.com/blinkospace/blinko",
+  "website": "https://blinko.space/",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "created_at": 1796947961900,
+  "updated_at": 1796947961900,
+  "min_tipi_version": "4.5.0"
+}

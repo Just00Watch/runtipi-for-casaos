@@ -1,0 +1,21 @@
+services:
+  hugo:
+    command:
+    - server
+    - --bind=0.0.0.0
+    container_name: hugo
+    image: ghcr.io/gohugoio/hugo:v0.161.1
+    restart: unless-stopped
+    user: 0:0
+    volumes:
+    - source: ${APP_DATA_DIR}/data/project
+      target: /project
+      type: bind
+    - source: ${APP_DATA_DIR}/data/cache
+      target: /cache
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 1313
+x-runtipi:
+  schema_version: 2

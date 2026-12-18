@@ -1,0 +1,20 @@
+services:
+  threadfin:
+    container_name: threadfin
+    environment:
+      THREADFIN_BRANCH: main
+      THREADFIN_DEBUG: '0'
+    image: fyb3roptik/threadfin:1.2.37
+    restart: unless-stopped
+    volumes:
+    - source: /DATA/AppData/threadfin/config
+      target: /home/threadfin/conf/data
+      type: bind
+    - source: /DATA/AppData/threadfin/backup
+      target: /home/threadfin/conf/backup
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 34400
+x-runtipi:
+  schema_version: 2

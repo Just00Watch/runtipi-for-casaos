@@ -1,0 +1,26 @@
+{
+  "name": "Ombi",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 3579,
+  "id": "ombi",
+  "tipi_version": 1,
+  "version": "4.53.5",
+  "categories": [
+    "media"
+  ],
+  "description": "Ombi is a self-hosted web application that automatically gives your shared Plex or Emby users the ability to request content by themselves! Ombi can be linked to multiple TV Show and Movie DVR tools to create a seamless end-to-end experience for your users.",
+  "short_desc": "Friendly media request tool, automatically syncs with your media servers!",
+  "author": "Sabnzbd Team",
+  "source": "https://github.com/Ombi-app/Ombi",
+  "website": "https://ombi.io",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "created_at": 1796947964923,
+  "updated_at": 1796947964923,
+  "min_tipi_version": "4.5.0"
+}

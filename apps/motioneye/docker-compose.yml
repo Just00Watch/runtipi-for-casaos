@@ -1,0 +1,18 @@
+services:
+  motioneye:
+    container_name: motioneye
+    image: ccrisan/motioneye:master-amd64
+    privileged: false
+    restart: unless-stopped
+    volumes:
+    - source: /DATA/AppData/motioneye/config
+      target: /etc/motioneye
+      type: bind
+    - source: ${ROOT_FOLDER_HOST}/media/motioneye
+      target: /var/lib/motioneye
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 8765
+x-runtipi:
+  schema_version: 2

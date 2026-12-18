@@ -1,0 +1,26 @@
+{
+  "name": "snapdrop",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 21031,
+  "id": "snapdrop",
+  "tipi_version": 1,
+  "version": "0.0.0-version-eac78009",
+  "categories": [
+    "utilities"
+  ],
+  "description": "Snapdrop is a Progressive Web App (PWA) that allows you to transfer files between devices in the same network without having to install anything.",
+  "short_desc": "Cross-platform file sharing made easy.",
+  "author": "self",
+  "source": "https://github.com/RobinLinus/snapdrop",
+  "website": "https://snapdrop.net",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "created_at": 1796947966230,
+  "updated_at": 1796947966230,
+  "min_tipi_version": "4.5.0"
+}

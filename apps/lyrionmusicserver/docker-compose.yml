@@ -1,0 +1,35 @@
+services:
+  lyrionmusicserver:
+    container_name: lyrionmusicserver
+    environment:
+      HTTP_PORT: '9000'
+    image: lmscommunity/lyrionmusicserver:9.1.1
+    ports:
+    - 9090:9090/tcp
+    - 3483:3483/tcp
+    - 3484:3483/udp
+    restart: unless-stopped
+    volumes:
+    - source: ${APP_DATA_DIR}/data/config
+      target: /config
+      type: bind
+    - read_only: true
+      source: ${ROOT_FOLDER_HOST}/media/Music
+      target: /music
+      type: bind
+    - source: ${APP_DATA_DIR}/data/playlists
+      target: /playlist
+      type: bind
+    - read_only: true
+      source: /etc/localtime
+      target: /etc/localtime
+      type: bind
+    - read_only: true
+      source: /etc/timezone
+      target: /etc/timezone
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 9000
+x-runtipi:
+  schema_version: 2

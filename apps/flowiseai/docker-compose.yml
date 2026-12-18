@@ -1,0 +1,22 @@
+services:
+  flowise:
+    container_name: flowiseai
+    entrypoint: /bin/sh -c "sleep 3; flowise start"
+    environment:
+      PORT: '3025'
+      DATABASE_PATH: /root/.flowise
+      APIKEY_PATH: /root/.flowise
+      SECRETKEY_PATH: /root/.flowise
+      LOG_PATH: /root/.flowise/logs
+      BLOB_STORAGE_PATH: /root/.flowise/storage
+      FLOWISE_USERNAME: casaos
+      FLOWISE_PASSWORD: casaos
+    image: flowiseai/flowise:3.1.2
+    restart: unless-stopped
+    volumes:
+    - ${APP_DATA_DIR}/data:/root/.flowise
+    x-runtipi:
+      is_main: true
+      internal_port: 3025
+x-runtipi:
+  schema_version: 2

@@ -1,0 +1,25 @@
+services:
+  lazylibrarian:
+    container_name: lazylibrarian
+    environment:
+      DOCKER_MODS: linuxserver/calibre-web:calibre|linuxserver/mods:lazylibrarian-ffmpeg
+      PGID: '1000'
+      PUID: '1000'
+      TZ: ${TZ}
+    image: linuxserver/lazylibrarian:version-169e669f
+    restart: unless-stopped
+    volumes:
+    - source: ${ROOT_FOLDER_HOST}/media/data/downloads
+      target: /downloads
+      type: bind
+    - source: ${ROOT_FOLDER_HOST}/media/Books
+      target: /books
+      type: bind
+    - source: /DATA/AppData/lazylibrarian/config
+      target: /config
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 5299
+x-runtipi:
+  schema_version: 2

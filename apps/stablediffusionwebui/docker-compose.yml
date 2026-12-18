@@ -1,0 +1,26 @@
+services:
+  icewhale-stable-diffusion-webui:
+    container_name: stablediffusionwebui
+    environment:
+      NVIDIA_VISIBLE_DEVICES: all
+      CPU_FALLBACK: 'true'
+    image: johnguan/stable-diffusion-webui:latest
+    ipc: host
+    privileged: false
+    restart: unless-stopped
+    runtime: nvidia
+    volumes:
+    - source: /DATA/AppData/Stable-Diffusion-WebUI/models
+      target: /data/models
+      type: bind
+    - source: /DATA/AppData/Stable-Diffusion-WebUI/outputs
+      target: /data/outputs
+      type: bind
+    - source: /DATA/AppData/Stable-Diffusion-WebUI/config
+      target: /data/config
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 7860
+x-runtipi:
+  schema_version: 2

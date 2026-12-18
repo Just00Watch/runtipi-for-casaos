@@ -1,0 +1,25 @@
+{
+  "name": "WireGuard Easy",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 51821,
+  "id": "wireguardeasy",
+  "tipi_version": 1,
+  "version": "13.0.0",
+  "categories": [
+    "network"
+  ],
+  "description": "You have found the easiest way to install & manage WireGuard on any Linux host!",
+  "short_desc": "WEB UI to manage WireGuard VPN.",
+  "author": "WeejeWel",
+  "source": "https://github.com/wg-easy/wg-easy",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "created_at": 1796947967627,
+  "updated_at": 1796947967627,
+  "min_tipi_version": "4.5.0"
+}

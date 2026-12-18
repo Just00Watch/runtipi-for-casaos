@@ -1,0 +1,26 @@
+{
+  "name": "Sickchill",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 21029,
+  "id": "sickchill",
+  "tipi_version": 1,
+  "version": "2023.6.27",
+  "categories": [
+    "media"
+  ],
+  "description": "SickChill is an automatic Video Library Manager for TV Shows. It watches for new episodes of your favorite shows, and when they are posted it does its magic: automatic torrent/nzb searching, downloading, and processing at the qualities you want.",
+  "short_desc": "Automatic video library manager for TV Shows",
+  "author": "Sickchill Team",
+  "source": "https://github.com/SickChill/SickChill",
+  "website": "https://sickchill.github.io",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "created_at": 1796947966075,
+  "updated_at": 1796947966075,
+  "min_tipi_version": "4.5.0"
+}

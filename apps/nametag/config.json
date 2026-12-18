@@ -1,0 +1,26 @@
+{
+  "name": "Nametag",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 10300,
+  "id": "nametag",
+  "tipi_version": 1,
+  "version": "0.64.0",
+  "categories": [
+    "utilities"
+  ],
+  "description": "Nametag helps you remember the people you care about. Keep notes, birthdays and important dates, see how everyone is connected in an interactive network graph, organize people into groups, keep a journal, and get reminders to stay in touch. Two-way CardDAV sync keeps it in step with Google Contacts, iCloud, Outlook or Nextcloud.",
+  "short_desc": "A personal CRM for the people in your life",
+  "author": "Matto Godoy",
+  "source": "https://github.com/mattogodoy/nametag",
+  "website": "https://nametag.one",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "created_at": 1796947964623,
+  "updated_at": 1796947964623,
+  "min_tipi_version": "4.5.0"
+}

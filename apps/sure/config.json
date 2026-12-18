@@ -1,0 +1,33 @@
+{
+  "name": "Sure",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 21033,
+  "id": "sure",
+  "tipi_version": 1,
+  "version": "0.6.5-hotfix.1",
+  "categories": [
+    "finance"
+  ],
+  "description": "Sure is a personal finance management application designed to help you track your expenses, income, and investments in one place. With an intuitive interface and powerful features, Sure makes it easy to understand your financial situation and make informed decisions about your money.\n\n**Key Features:**\n- **Expense Tracking**: Easily log and categorize your expenses\n- **Income Management**: Track multiple income sources\n- **Investment Monitoring**: Keep an eye on your investments and their performance\n- **Budget Planning**: Create and maintain budgets to control your spending\n- **Financial Reports**: Generate detailed reports to understand your financial habits\n- **AI-Powered Insights**: Get personalized financial advice using AI technology\n\n**Use Cases:**\n- Personal budget management\n- Expense tracking and categorization\n- Investment portfolio monitoring\n- Financial goal setting and tracking\n- Cash flow analysis\n\n**Learn More:**\n- [Sure GitHub Repository](https://github.com/we-promise/sure)",
+  "short_desc": "Personal finance management application",
+  "author": "we-promise",
+  "source": "https://github.com/we-promise/sure",
+  "website": "https://sure.am",
+  "form_fields": [
+    {
+      "type": "text",
+      "label": "OPENAI_ACCESS_TOKEN",
+      "env_variable": "OPENAI_ACCESS_TOKEN",
+      "required": false
+    }
+  ],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "created_at": 1796947966358,
+  "updated_at": 1796947966358,
+  "min_tipi_version": "4.5.0"
+}

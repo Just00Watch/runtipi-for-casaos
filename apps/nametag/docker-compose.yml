@@ -1,0 +1,119 @@
+networks:
+  nametag:
+    name: nametag
+services:
+  nametag:
+    command:
+    - 'set -a
+
+      . /app/data/secrets.env
+
+      set +a
+
+      exec docker-entrypoint.sh node server.js
+
+      '
+    container_name: nametag
+    depends_on:
+      nametag-db:
+        condition: service_healthy
+      nametag-init:
+        condition: service_completed_successfully
+    entrypoint:
+    - /bin/sh
+    - -c
+    environment:
+      DB_HOST: nametag-db
+      DB_NAME: nametag
+      DB_PORT: '5432'
+      DB_USER: nametag
+      NEXTAUTH_URL: http://localhost:10300
+    image: ghcr.io/mattogodoy/nametag:0.64.0
+    networks:
+    - nametag
+    restart: unless-stopped
+    volumes:
+    - source: ${APP_DATA_DIR}/data/data
+      target: /app/data
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 3000
+  nametag-cron:
+    command:
+    - /bin/sh
+    - -c
+    - "while [ ! -f /data/secrets.env ]; do sleep 2; done\nprintf '%s\\n' \\\n  '0\
+      \ 8 * * * send-reminders' \\\n  '0 3 * * * purge-deleted' \\\n  '0 2,10,18 *\
+      \ * * carddav-sync' \\\n  '*/5 * * * * geocode' > /tmp/jobs\nsed -n 's/^CRON_SECRET=//p'\
+      \ /data/secrets.env > /tmp/secret\nsed 's|^\\(.* \\)\\([a-z-]*\\)|\\1wget -q\
+      \ -O - --header=\"Authorization: Bearer SECRET\" http://nametag:3000/api/cron/\\\
+      2 > /proc/1/fd/1 2>\\&1|' /tmp/jobs > /tmp/crontab\nsed \"s|SECRET|`cat /tmp/secret`|\"\
+      \ /tmp/crontab > /etc/crontabs/root\nrm -f /tmp/jobs /tmp/secret /tmp/crontab\n\
+      exec crond -f -l 2\n"
+    container_name: nametag-cron
+    depends_on:
+    - nametag
+    image: alpine:3.20
+    networks:
+    - nametag
+    restart: unless-stopped
+    volumes:
+    - read_only: true
+      source: ${APP_DATA_DIR}/data/data
+      target: /data
+      type: bind
+  nametag-db:
+    container_name: nametag-db
+    depends_on:
+      nametag-init:
+        condition: service_completed_successfully
+    environment:
+      POSTGRES_DB: nametag
+      POSTGRES_PASSWORD_FILE: /run/nametag/password
+      POSTGRES_USER: nametag
+    healthcheck:
+      interval: 10s
+      retries: 5
+      test:
+      - CMD-SHELL
+      - pg_isready -U nametag -d nametag
+      timeout: 5s
+    image: postgres:16-alpine
+    networks:
+    - nametag
+    restart: unless-stopped
+    volumes:
+    - source: ${APP_DATA_DIR}/data/postgres
+      target: /var/lib/postgresql/data
+      type: bind
+    - read_only: true
+      source: ${APP_DATA_DIR}/data/db-secret
+      target: /run/nametag
+      type: bind
+  nametag-init:
+    command:
+    - /bin/sh
+    - -c
+    - "set -e\ncd /data\nif [ ! -f secrets.env ]; then\n  umask 077\n  {\n    printf\
+      \ 'NEXTAUTH_SECRET='\n    head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \\\
+      n'\n    printf '\\nCRON_SECRET='\n    head -c 24 /dev/urandom | od -An -tx1\
+      \ | tr -d ' \\n'\n    printf '\\nDB_PASSWORD='\n    # Keep the database password\
+      \ if Postgres already has one.\n    if [ -s /db-secret/password ]; then\n  \
+      \    tr -d '\\n' < /db-secret/password\n    else\n      head -c 24 /dev/urandom\
+      \ | od -An -tx1 | tr -d ' \\n'\n    fi\n    printf '\\n'\n  } > secrets.env.tmp\n\
+      \  mv secrets.env.tmp secrets.env\nfi\numask 077\nsed -n 's/^DB_PASSWORD=//p'\
+      \ secrets.env | tr -d '\\n' > /db-secret/password\nchown 70:70 /db-secret/password\n\
+      chown -R 1001:1001 /data\n"
+    container_name: nametag-init
+    image: alpine:3.20
+    restart: unless-stopped
+    volumes:
+    - source: ${APP_DATA_DIR}/data/data
+      target: /data
+      type: bind
+    - source: ${APP_DATA_DIR}/data/db-secret
+      target: /db-secret
+      type: bind
+x-runtipi:
+  schema_version: 2

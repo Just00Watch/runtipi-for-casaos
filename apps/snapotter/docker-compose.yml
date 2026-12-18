@@ -1,0 +1,35 @@
+services:
+  snapotter:
+    container_name: snapotter
+    environment:
+      AUTH_ENABLED: 'true'
+      DEFAULT_USERNAME: admin
+      DEFAULT_PASSWORD: admin
+      MAX_UPLOAD_SIZE_MB: '0'
+      MAX_BATCH_SIZE: '0'
+      CONCURRENT_JOBS: '0'
+      REDIS_MAXMEMORY: 512mb
+    healthcheck:
+      interval: 30s
+      retries: 10
+      start_period: 90s
+      test:
+      - CMD
+      - curl
+      - -fsS
+      - http://localhost:1349/api/v1/health
+      timeout: 10s
+    image: snapotter/snapotter:2.2.0
+    restart: unless-stopped
+    volumes:
+    - source: ${APP_DATA_DIR}/data/data
+      target: /data
+      type: bind
+    - source: ${APP_DATA_DIR}/data/workspace
+      target: /tmp/workspace
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 1349
+x-runtipi:
+  schema_version: 2

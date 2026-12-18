@@ -1,0 +1,16 @@
+services:
+  vocechat:
+    container_name: vocechat
+    environment:
+      TZ: ${TZ}
+    image: privoce/vocechat-server:v0.5.17
+    restart: unless-stopped
+    volumes:
+    - source: ${APP_DATA_DIR}/data/home/vocechat-server/data
+      target: /home/vocechat-server/data
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 3000
+x-runtipi:
+  schema_version: 2

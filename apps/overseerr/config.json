@@ -1,0 +1,26 @@
+{
+  "name": "Overseerr",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 21020,
+  "id": "overseerr",
+  "tipi_version": 1,
+  "version": "1.35.0",
+  "categories": [
+    "media"
+  ],
+  "description": "Overseerr is a free and open source software application for managing requests for your media library. It integrates with your existing services, such as Sonarr, Radarr, and Plex!",
+  "short_desc": "Overseerr is a request management and media discovery tool built to work with your existing Plex ecosystem.",
+  "author": "LinuxServer.io",
+  "source": "https://github.com/sct/overseerr",
+  "website": "https://overseerr.dev",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "created_at": 1796947965199,
+  "updated_at": 1796947965199,
+  "min_tipi_version": "4.5.0"
+}

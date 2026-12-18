@@ -1,0 +1,24 @@
+services:
+  bentopdf:
+    container_name: bentopdf
+    environment:
+      DISABLE_IPV6: 'false'
+      PGID: '1000'
+      PUID: '1000'
+    healthcheck:
+      interval: 30s
+      retries: 3
+      test:
+      - CMD
+      - wget
+      - --spider
+      - -q
+      - http://localhost:8080
+      timeout: 10s
+    image: ghcr.io/alam00000/bentopdf-simple:2.8.8
+    restart: unless-stopped
+    x-runtipi:
+      is_main: true
+      internal_port: 8080
+x-runtipi:
+  schema_version: 2

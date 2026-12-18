@@ -1,0 +1,24 @@
+services:
+  netbird:
+    cap_add:
+    - NET_ADMIN
+    - SYS_ADMIN
+    - SYS_RESOURCE
+    container_name: netbird
+    environment:
+      NB_ALLOW_SERVER_SSH: 'true'
+      NB_ENABLE_SSH_ROOT: 'true'
+      NB_HOSTNAME: Zima
+      NB_MANAGEMENT_URL: ''
+      NB_SETUP_KEY: ''
+    image: netbirdio/netbird:0.62.3
+    restart: unless-stopped
+    volumes:
+    - source: ${APP_DATA_DIR}/data
+      target: /var/lib/netbird
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 80
+x-runtipi:
+  schema_version: 2

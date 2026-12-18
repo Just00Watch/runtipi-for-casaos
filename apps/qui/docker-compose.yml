@@ -1,0 +1,42 @@
+networks:
+  qui_network:
+    driver: bridge
+services:
+  postgres:
+    container_name: qui-postgres
+    environment:
+      POSTGRES_DB: qui
+      POSTGRES_PASSWORD: qui
+      POSTGRES_USER: qui
+    healthcheck:
+      interval: 10s
+      retries: 5
+      test:
+      - CMD-SHELL
+      - pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB
+      timeout: 5s
+    image: postgres:16-alpine
+    networks:
+    - qui_network
+    restart: unless-stopped
+    volumes:
+    - ${APP_DATA_DIR}/data/postgres:/var/lib/postgresql/data
+  qui:
+    container_name: qui
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      QUI__DATABASE_DSN: postgres://qui:qui@qui-postgres:5432/qui?sslmode=disable
+      QUI__DATABASE_ENGINE: postgres
+    image: ghcr.io/autobrr/qui:v1.28.0
+    networks:
+    - qui_network
+    restart: unless-stopped
+    volumes:
+    - ${APP_DATA_DIR}/data/qui:/config
+    x-runtipi:
+      is_main: true
+      internal_port: 7476
+x-runtipi:
+  schema_version: 2

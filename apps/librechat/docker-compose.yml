@@ -1,0 +1,142 @@
+networks:
+  librechat-net:
+    driver: bridge
+services:
+  librechat-api:
+    container_name: librechat
+    depends_on:
+    - librechat-mongodb
+    - librechat-rag-api
+    environment:
+      ASSISTANTS_API_KEY: user_provided
+      OPENAI_API_KEY: user_provided
+      GOOGLE_KEY: user_provided
+      ANTHROPIC_API_KEY: user_provided
+      HOST: 0.0.0.0
+      PORT: '3080'
+      DOMAIN_CLIENT: http://0.0.0.0:3080
+      DOMAIN_SERVER: http://0.0.0.0:3080
+      NO_INDEX: 'true'
+      TRUST_PROXY: '1'
+      CONSOLE_JSON: 'false'
+      DEBUG_LOGGING: 'true'
+      DEBUG_CONSOLE: 'false'
+      MONGO_URI: mongodb://librechat-mongodb:27017/LibreChat
+      MEILI_HOST: http://librechat-meilisearch:7700
+      RAG_PORT: '8000'
+      RAG_API_URL: http://librechat-rag-api:8000
+      SEARCH: 'true'
+      MEILI_NO_ANALYTICS: 'true'
+      OPENAI_MODERATION: 'false'
+      BAN_VIOLATIONS: 'true'
+      BAN_DURATION: 1000 * 60 * 60 * 2
+      BAN_INTERVAL: '20'
+      LOGIN_VIOLATION_SCORE: '1'
+      REGISTRATION_VIOLATION_SCORE: '1'
+      CONCURRENT_VIOLATION_SCORE: '1'
+      MESSAGE_VIOLATION_SCORE: '1'
+      NON_BROWSER_VIOLATION_SCORE: '20'
+      TTS_VIOLATION_SCORE: '0'
+      STT_VIOLATION_SCORE: '0'
+      FORK_VIOLATION_SCORE: '0'
+      IMPORT_VIOLATION_SCORE: '0'
+      FILE_UPLOAD_VIOLATION_SCORE: '0'
+      LOGIN_MAX: '7'
+      LOGIN_WINDOW: '5'
+      REGISTER_MAX: '5'
+      REGISTER_WINDOW: '60'
+      LIMIT_CONCURRENT_MESSAGES: 'true'
+      CONCURRENT_MESSAGE_MAX: '2'
+      LIMIT_MESSAGE_IP: 'true'
+      MESSAGE_IP_MAX: '40'
+      MESSAGE_IP_WINDOW: '1'
+      LIMIT_MESSAGE_USER: 'false'
+      MESSAGE_USER_MAX: '40'
+      MESSAGE_USER_WINDOW: '1'
+      ILLEGAL_MODEL_REQ_SCORE: '5'
+      ALLOW_EMAIL_LOGIN: 'true'
+      ALLOW_REGISTRATION: 'true'
+      ALLOW_SOCIAL_LOGIN: 'false'
+      ALLOW_SOCIAL_REGISTRATION: 'false'
+      ALLOW_PASSWORD_RESET: 'false'
+      ALLOW_UNVERIFIED_EMAIL_LOGIN: 'true'
+      SESSION_EXPIRY: 1000 * 60 * 15
+      REFRESH_TOKEN_EXPIRY: (1000 * 60 * 60 * 24) * 7
+      JWT_SECRET: 16f8c0ef4a5d391b26034086c628469d3f9f497f08163ab9b40137092f2909ef
+      JWT_REFRESH_SECRET: eaa5191f2914e30b9387fd84e254e4ba6fc51b4654968a9b0803b456a54b8418
+      CREDS_KEY: f34be427ebb29de8d88c107a71546019685ed8b241d8f2ed00c3df97ad2566f0
+      CREDS_IV: e2341419ec3dd3d19b13a1a87fafcbfb
+      DEBUG_PLUGINS: 'true'
+      DEBUG_OPENAI: 'false'
+    extra_hosts:
+    - host.docker.internal:host-gateway
+    image: ghcr.io/danny-avila/librechat-dev:latest
+    networks:
+    - librechat-net
+    restart: unless-stopped
+    volumes:
+    - source: ${APP_DATA_DIR}/data/images
+      target: /app/client/public/images
+      type: bind
+    - source: ${APP_DATA_DIR}/data/uploads
+      target: /app/uploads
+      type: bind
+    - source: ${APP_DATA_DIR}/data/logs
+      target: /app/api/logs
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 3080
+  librechat-meilisearch:
+    container_name: librechat-meilisearch
+    environment:
+      MEILI_HOST: http://librechat-meilisearch:7700
+      MEILI_NO_ANALYTICS: 'true'
+      MEILI_MASTER_KEY: DrhYf7zENyR6AlUCKmnz0eYASOQdl6zxH7s7MKFSfFCt
+    image: getmeili/meilisearch:v1.12.3
+    networks:
+    - librechat-net
+    restart: unless-stopped
+    user: 1000:1000
+    volumes:
+    - source: ${APP_DATA_DIR}/data/meili_data_v1.12
+      target: /meili_data
+      type: bind
+  librechat-mongodb:
+    command:
+    - mongod
+    - --noauth
+    container_name: librechat-mongodb
+    image: mongo:6.0
+    networks:
+    - librechat-net
+    restart: unless-stopped
+    volumes:
+    - source: ${APP_DATA_DIR}/data/data-node
+      target: /data/db
+      type: bind
+  librechat-rag-api:
+    container_name: librechat-rag-api
+    depends_on:
+    - librechat-vectordb
+    environment:
+      DB_HOST: librechat-vectordb
+      RAG_PORT: '8000'
+    image: ghcr.io/danny-avila/librechat-rag-api-dev-lite:v0.6.0
+    networks:
+    - librechat-net
+    restart: unless-stopped
+  librechat-vectordb:
+    container_name: librechat-vectordb
+    environment:
+      POSTGRES_DB: mydatabase
+      POSTGRES_PASSWORD: mypassword
+      POSTGRES_USER: myuser
+    image: ankane/pgvector:v0.5.1
+    networks:
+    - librechat-net
+    restart: unless-stopped
+    volumes:
+    - ${APP_DATA_DIR}/data/postgresql/data:/var/lib/postgresql/data
+x-runtipi:
+  schema_version: 2

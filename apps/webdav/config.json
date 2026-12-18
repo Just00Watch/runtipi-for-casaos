@@ -1,0 +1,25 @@
+{
+  "name": "WebDAV",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 5005,
+  "id": "webdav",
+  "tipi_version": 1,
+  "version": "0.0.1",
+  "categories": [
+    "utilities"
+  ],
+  "description": "WebDAV is a web-based protocol that allows you to share and manage files over the internet, providing a collaborative environment for file editing and versioning.",
+  "short_desc": "A web-based file sharing and management protocol",
+  "author": "ZimaOS Team",
+  "source": "https://github.com/ugeek/docker-webdav",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "created_at": 1796947967593,
+  "updated_at": 1796947967593,
+  "min_tipi_version": "4.5.0"
+}

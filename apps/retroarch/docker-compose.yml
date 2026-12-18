@@ -1,0 +1,12 @@
+services:
+  retroarch:
+    container_name: retroarch
+    environment:
+      ROOT_WWW_PATH: '"/var/www/html"'
+    image: inglebard/retroarch-web:latest
+    restart: unless-stopped
+    x-runtipi:
+      is_main: true
+      internal_port: 8183
+x-runtipi:
+  schema_version: 2

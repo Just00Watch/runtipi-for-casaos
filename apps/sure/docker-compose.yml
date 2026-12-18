@@ -1,0 +1,104 @@
+networks:
+  sure_net:
+    driver: bridge
+services:
+  sure-db:
+    container_name: sure-db
+    environment:
+      POSTGRES_DB: sure_production
+      POSTGRES_PASSWORD: sure_password
+      POSTGRES_USER: sure_user
+    healthcheck:
+      interval: 5s
+      retries: 5
+      test:
+      - CMD-SHELL
+      - pg_isready -U sure_user -d sure_production
+      timeout: 5s
+    image: postgres:16
+    networks:
+    - sure_net
+    restart: unless-stopped
+    volumes:
+    - source: ${APP_DATA_DIR}/data/pgdata
+      target: /var/lib/postgresql/data
+      type: bind
+  sure-redis:
+    container_name: sure-redis
+    healthcheck:
+      interval: 5s
+      retries: 5
+      test:
+      - CMD
+      - redis-cli
+      - ping
+      timeout: 5s
+    image: redis:8.2.1-alpine3.22
+    networks:
+    - sure_net
+    restart: unless-stopped
+    volumes:
+    - source: ${APP_DATA_DIR}/data/redis/data
+      target: /data
+      type: bind
+  sure-web:
+    container_name: sure
+    depends_on:
+      sure-db:
+        condition: service_healthy
+      sure-redis:
+        condition: service_healthy
+    environment:
+      DB_HOST: sure-db
+      DB_PORT: '5432'
+      OPENAI_ACCESS_TOKEN: ${OPENAI_ACCESS_TOKEN}
+      POSTGRES_DB: sure_production
+      POSTGRES_PASSWORD: sure_password
+      POSTGRES_USER: sure_user
+      RAILS_ASSUME_SSL: 'false'
+      RAILS_FORCE_SSL: 'false'
+      REDIS_URL: redis://sure-redis:6379/1
+      SECRET_KEY_BASE: a7523c3d0ae56415046ad8abae168d71074a79534a7062258f8d1d51ac2f76d3c3bc86d86b6b0b307df30d9a6a90a2066a3fa9e67c5e6f374dbd7dd4e0778e13
+      SELF_HOSTED: 'true'
+    image: ghcr.io/we-promise/sure:0.6.5-hotfix.1
+    networks:
+    - sure_net
+    restart: unless-stopped
+    volumes:
+    - source: ${APP_DATA_DIR}/data/app/storage
+      target: /rails/storage
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 3000
+  sure-worker:
+    command:
+    - bundle
+    - exec
+    - sidekiq
+    container_name: sure-worker
+    depends_on:
+      sure-redis:
+        condition: service_healthy
+    environment:
+      DB_HOST: sure-db
+      DB_PORT: '5432'
+      OPENAI_ACCESS_TOKEN: ${OPENAI_ACCESS_TOKEN}
+      POSTGRES_DB: sure_production
+      POSTGRES_PASSWORD: sure_password
+      POSTGRES_USER: sure_user
+      RAILS_ASSUME_SSL: 'false'
+      RAILS_FORCE_SSL: 'false'
+      REDIS_URL: redis://sure-redis:6379/1
+      SECRET_KEY_BASE: a7523c3d0ae56415046ad8abae168d71074a79534a7062258f8d1d51ac2f76d3c3bc86d86b6b0b307df30d9a6a90a2066a3fa9e67c5e6f374dbd7dd4e0778e13
+      SELF_HOSTED: 'true'
+    image: ghcr.io/we-promise/sure:0.6.5-hotfix.1
+    networks:
+    - sure_net
+    restart: unless-stopped
+    volumes:
+    - source: ${APP_DATA_DIR}/data/app/storage
+      target: /rails/storage
+      type: bind
+x-runtipi:
+  schema_version: 2

@@ -1,0 +1,25 @@
+{
+  "name": "VoceChat",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 3009,
+  "id": "vocechat",
+  "tipi_version": 1,
+  "version": "0.5.17",
+  "categories": [
+    "social"
+  ],
+  "description": "VoceChat is a secure chat software designed for independent deployment, offering a flexible solution for seamless communication. It combines instant messaging with channel-based group chats, allowing you to engage in one-on-one conversations or create themed channels for group discussions.\n\nVoceChat supports a variety of message formats, including text, images, files, emojis, and rich text (Markdown), making your communication vibrant and expressive. Once deployed, it can be accessed via a WebAPP or mobile APP, ensuring a consistent experience across platforms.\n\nWith robust management features, VoceChat enables easy member and channel administration, giving you full control over your team or group’s communication environment. Whether for individual users or enterprise teams, VoceChat delivers a secure, versatile, and efficient chat solution.",
+  "short_desc": "Have a Private Social Space Hosted on Your Site",
+  "author": "Privoce",
+  "source": "https://github.com/Privoce/vocechat-server-rust",
+  "website": "https://voce.chat",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64"
+  ],
+  "created_at": 1796947967180,
+  "updated_at": 1796947967180,
+  "min_tipi_version": "4.5.0"
+}

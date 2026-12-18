@@ -1,0 +1,25 @@
+{
+  "name": "Medusa",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 21015,
+  "id": "medusa",
+  "tipi_version": 1,
+  "version": "1.0.25",
+  "categories": [
+    "media"
+  ],
+  "description": "Automatic Video Library Manager for TV Shows. It watches for new episodes of your favorite shows, and when they are posted it does its magic.",
+  "short_desc": "Automatic Video Library Manager for TV Shows",
+  "author": "pyMedusa (https://github.com/pymedusa)",
+  "source": "https://github.com/pymedusa/Medusa",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "created_at": 1796947964469,
+  "updated_at": 1796947964469,
+  "min_tipi_version": "4.5.0"
+}

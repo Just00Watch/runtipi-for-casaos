@@ -1,0 +1,26 @@
+{
+  "name": "Nginx Proxy Manager",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 21017,
+  "id": "nginxproxymanager",
+  "tipi_version": 1,
+  "version": "2.13.5",
+  "categories": [
+    "network"
+  ],
+  "description": "Nginx Proxy Manager is a simple, powerful tool to help you host multiple websites on a single server.",
+  "short_desc": "Managing Nginx proxy hosts with a simple, powerful interface.",
+  "author": "Nginx Proxy Manager",
+  "source": "https://github.com/NginxProxyManager/nginx-proxy-manager",
+  "website": "https://nginxproxymanager.com",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "created_at": 1796947964720,
+  "updated_at": 1796947964720,
+  "min_tipi_version": "4.5.0"
+}

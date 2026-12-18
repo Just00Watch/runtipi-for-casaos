@@ -1,0 +1,25 @@
+{
+  "name": "OpenSpeedTest",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 3004,
+  "id": "openspeedtest",
+  "tipi_version": 1,
+  "version": "2.0.6",
+  "categories": [
+    "network"
+  ],
+  "description": "An application for launching HTML5 Network Speed Test Server. You can test download & upload speed from any device within your network with a web browser that is IE10 or new.",
+  "short_desc": "HTML5 Network Speed Test Server.",
+  "author": "OpenSpeedTest",
+  "source": "https://github.com/openspeedtest/Speed-Test",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "created_at": 1796947965152,
+  "updated_at": 1796947965152,
+  "min_tipi_version": "4.5.0"
+}

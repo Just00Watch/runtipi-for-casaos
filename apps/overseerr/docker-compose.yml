@@ -1,0 +1,18 @@
+services:
+  overseerr:
+    container_name: overseerr
+    environment:
+      PGID: '1000'
+      PUID: '1000'
+      TZ: ${TZ}
+    image: linuxserver/overseerr:1.35.0
+    restart: unless-stopped
+    volumes:
+    - source: /DATA/AppData/overseerr/config
+      target: /config
+      type: bind
+    x-runtipi:
+      is_main: true
+      internal_port: 5055
+x-runtipi:
+  schema_version: 2
