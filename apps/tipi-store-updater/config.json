@@ -1,0 +1,23 @@
+{
+  "name": "Tipi Store Updater",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 8080,
+  "id": "tipi-store-updater",
+  "tipi_version": 1,
+  "version": "v0.1.0",
+  "categories": ["development"],
+  "description": "Runtipi app store-unuzu GitHub-da avtomatik yeniləyən proqram.",
+  "short_desc": "Runtipi mağaza yeniləyicisi",
+  "author": "Just00Watch",
+  "source": "https://github.com/Just00Watch/runtipi-updater",
+  "form_fields": [
+    {"type": "password", "label": "Admin parolu", "env_variable": "ADMIN_PASSWORD", "required": true},
+    {"type": "random", "label": "Secret key", "env_variable": "SECRET_KEY", "min": 32, "encoding": "hex"}
+  ],
+  "supported_architectures": ["amd64", "arm64"],
+  "created_at": 1797640000000,
+  "updated_at": 1797640000000,
+  "min_tipi_version": "4.5.0"
+}
