@@ -5,8 +5,8 @@
   "dynamic_config": true,
   "port": 21000,
   "id": "blinko",
-  "tipi_version": 1,
-  "version": "1.8.7",
+  "tipi_version": 2,
+  "version": "1.8.9",
   "categories": [
     "utilities"
   ],
@@ -21,6 +21,6 @@
     "arm64"
   ],
   "created_at": 1796947961900,
-  "updated_at": 1796947961900,
+  "updated_at": 1797643066660,
   "min_tipi_version": "4.5.0"
 }
