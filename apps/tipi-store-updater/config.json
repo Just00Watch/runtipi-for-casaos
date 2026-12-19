@@ -6,7 +6,7 @@
   "port": 8080,
   "id": "tipi-store-updater",
   "tipi_version": 3,
-  "version": "v0.1.2",
+  "version": "v0.1.3",
   "categories": ["development"],
   "description": "Runtipi app store-unuzu GitHub-da avtomatik yeniləyən proqram.",
   "short_desc": "Runtipi mağaza yeniləyicisi",
