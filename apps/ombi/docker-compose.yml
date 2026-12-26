@@ -6,7 +6,7 @@ services:
       PGID: '1000'
       PUID: '1000'
       TZ: ${TZ}
-    image: linuxserver/ombi:4.53.5
+    image: linuxserver/ombi:4.53.10
     restart: unless-stopped
     volumes:
     - source: /DATA/AppData/ombi/config
