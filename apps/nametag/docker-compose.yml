@@ -28,7 +28,7 @@ services:
       DB_PORT: '5432'
       DB_USER: nametag
       NEXTAUTH_URL: http://localhost:10300
-    image: ghcr.io/mattogodoy/nametag:0.64.0
+    image: ghcr.io/mattogodoy/nametag:0.70.0
     networks:
     - nametag
     restart: unless-stopped
@@ -43,14 +43,7 @@ services:
     command:
     - /bin/sh
     - -c
-    - "while [ ! -f /data/secrets.env ]; do sleep 2; done\nprintf '%s\\n' \\\n  '0\
-      \ 8 * * * send-reminders' \\\n  '0 3 * * * purge-deleted' \\\n  '0 2,10,18 *\
-      \ * * carddav-sync' \\\n  '*/5 * * * * geocode' > /tmp/jobs\nsed -n 's/^CRON_SECRET=//p'\
-      \ /data/secrets.env > /tmp/secret\nsed 's|^\\(.* \\)\\([a-z-]*\\)|\\1wget -q\
-      \ -O - --header=\"Authorization: Bearer SECRET\" http://nametag:3000/api/cron/\\\
-      2 > /proc/1/fd/1 2>\\&1|' /tmp/jobs > /tmp/crontab\nsed \"s|SECRET|`cat /tmp/secret`|\"\
-      \ /tmp/crontab > /etc/crontabs/root\nrm -f /tmp/jobs /tmp/secret /tmp/crontab\n\
-      exec crond -f -l 2\n"
+    - "while [ ! -f /data/secrets.env ]; do sleep 2; done\nprintf '%s\\n' \\\n  '0 8 * * * send-reminders' \\\n  '0 3 * * * purge-deleted' \\\n  '0 2,10,18 * * * carddav-sync' \\\n  '*/5 * * * * geocode' > /tmp/jobs\nsed -n 's/^CRON_SECRET=//p' /data/secrets.env > /tmp/secret\nsed 's|^\\(.* \\)\\([a-z-]*\\)|\\1wget -q -O - --header=\"Authorization: Bearer SECRET\" http://nametag:3000/api/cron/\\2 > /proc/1/fd/1 2>\\&1|' /tmp/jobs > /tmp/crontab\nsed \"s|SECRET|`cat /tmp/secret`|\" /tmp/crontab > /etc/crontabs/root\nrm -f /tmp/jobs /tmp/secret /tmp/crontab\nexec crond -f -l 2\n"
     container_name: nametag-cron
     depends_on:
     - nametag
@@ -95,16 +88,7 @@ services:
     command:
     - /bin/sh
     - -c
-    - "set -e\ncd /data\nif [ ! -f secrets.env ]; then\n  umask 077\n  {\n    printf\
-      \ 'NEXTAUTH_SECRET='\n    head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \\\
-      n'\n    printf '\\nCRON_SECRET='\n    head -c 24 /dev/urandom | od -An -tx1\
-      \ | tr -d ' \\n'\n    printf '\\nDB_PASSWORD='\n    # Keep the database password\
-      \ if Postgres already has one.\n    if [ -s /db-secret/password ]; then\n  \
-      \    tr -d '\\n' < /db-secret/password\n    else\n      head -c 24 /dev/urandom\
-      \ | od -An -tx1 | tr -d ' \\n'\n    fi\n    printf '\\n'\n  } > secrets.env.tmp\n\
-      \  mv secrets.env.tmp secrets.env\nfi\numask 077\nsed -n 's/^DB_PASSWORD=//p'\
-      \ secrets.env | tr -d '\\n' > /db-secret/password\nchown 70:70 /db-secret/password\n\
-      chown -R 1001:1001 /data\n"
+    - "set -e\ncd /data\nif [ ! -f secrets.env ]; then\n  umask 077\n  {\n    printf 'NEXTAUTH_SECRET='\n    head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \\n'\n    printf '\\nCRON_SECRET='\n    head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \\n'\n    printf '\\nDB_PASSWORD='\n    # Keep the database password if Postgres already has one.\n    if [ -s /db-secret/password ]; then\n      tr -d '\\n' < /db-secret/password\n    else\n      head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \\n'\n    fi\n    printf '\\n'\n  } > secrets.env.tmp\n  mv secrets.env.tmp secrets.env\nfi\numask 077\nsed -n 's/^DB_PASSWORD=//p' secrets.env | tr -d '\\n' > /db-secret/password\nchown 70:70 /db-secret/password\nchown -R 1001:1001 /data\n"
     container_name: nametag-init
     image: alpine:3.20
     restart: unless-stopped
