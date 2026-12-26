@@ -29,7 +29,7 @@ services:
     environment:
       QUI__DATABASE_DSN: postgres://qui:qui@qui-postgres:5432/qui?sslmode=disable
       QUI__DATABASE_ENGINE: postgres
-    image: ghcr.io/autobrr/qui:v1.28.0
+    image: ghcr.io/autobrr/qui:v1.36.1
     networks:
     - qui_network
     restart: unless-stopped

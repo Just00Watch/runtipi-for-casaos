@@ -5,8 +5,8 @@
   "dynamic_config": true,
   "port": 7476,
   "id": "qui",
-  "tipi_version": 1,
-  "version": "1.28.0",
+  "tipi_version": 2,
+  "version": "v1.36.1",
   "categories": [
     "media"
   ],
@@ -21,6 +21,6 @@
     "arm64"
   ],
   "created_at": 1796947965695,
-  "updated_at": 1796947965695,
+  "updated_at": 1798271651112,
   "min_tipi_version": "4.5.0"
 }
