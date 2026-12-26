@@ -40,7 +40,7 @@ services:
       - -f
       - http://localhost:8080/api/health
       timeout: 10s
-    image: ghcr.io/crosstalk-solutions/project-nomad:1.35.1
+    image: ghcr.io/crosstalk-solutions/project-nomad:1.36.1
     networks:
     - default
     restart: unless-stopped
