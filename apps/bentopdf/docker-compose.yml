@@ -15,7 +15,7 @@ services:
       - -q
       - http://localhost:8080
       timeout: 10s
-    image: ghcr.io/alam00000/bentopdf-simple:2.8.8
+    image: ghcr.io/alam00000/bentopdf-simple:v2.8.12
     restart: unless-stopped
     x-runtipi:
       is_main: true
