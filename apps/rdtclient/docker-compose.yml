@@ -8,7 +8,7 @@ services:
       PUID: '1000'
       TZ: ${TZ}
       UMASK: '002'
-    image: rogerfar/rdtclient:2.0.136
+    image: rogerfar/rdtclient:2.0.149
     labels:
       icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/RDTClient/icon.svg
     privileged: false

@@ -5,8 +5,8 @@
   "dynamic_config": true,
   "port": 6500,
   "id": "rdtclient",
-  "tipi_version": 1,
-  "version": "2.0.136",
+  "tipi_version": 2,
+  "version": "2.0.149",
   "categories": [
     "media"
   ],
@@ -20,6 +20,6 @@
     "arm64"
   ],
   "created_at": 1796947965722,
-  "updated_at": 1796947965722,
+  "updated_at": 1798271654773,
   "min_tipi_version": "4.5.0"
 }
