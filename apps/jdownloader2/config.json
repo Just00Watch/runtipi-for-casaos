@@ -5,8 +5,8 @@
   "dynamic_config": true,
   "port": 21008,
   "id": "jdownloader2",
-  "tipi_version": 1,
-  "version": "26.3.1",
+  "tipi_version": 2,
+  "version": "v26.12.2",
   "categories": [
     "media"
   ],
@@ -45,6 +45,6 @@
     "arm64"
   ],
   "created_at": 1796947963504,
-  "updated_at": 1796947963504,
+  "updated_at": 1798271545813,
   "min_tipi_version": "4.5.0"
 }

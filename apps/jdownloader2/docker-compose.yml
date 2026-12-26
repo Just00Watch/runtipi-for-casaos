@@ -9,7 +9,7 @@ services:
       MYJDOWNLOADER_PASSWORD: ${MYJDOWNLOADER_PASSWORD}
       MYJDOWNLOADER_DEVICE_NAME: ${MYJDOWNLOADER_DEVICE_NAME}
       JDOWNLOADER_HEADLESS: ${JDOWNLOADER_HEADLESS}
-    image: jlesage/jdownloader-2:26.3.1
+    image: jlesage/jdownloader-2:v26.12.2
     ports:
     - 5900:5900/tcp
     - 3129:3129/tcp
