@@ -3,7 +3,7 @@ services:
     container_name: vocechat
     environment:
       TZ: ${TZ}
-    image: privoce/vocechat-server:v0.5.17
+    image: privoce/vocechat-server:v0.5.41
     restart: unless-stopped
     volumes:
     - source: ${APP_DATA_DIR}/data/home/vocechat-server/data

@@ -5,8 +5,8 @@
   "dynamic_config": true,
   "port": 3009,
   "id": "vocechat",
-  "tipi_version": 1,
-  "version": "0.5.17",
+  "tipi_version": 2,
+  "version": "v0.5.41",
   "categories": [
     "social"
   ],
@@ -20,6 +20,6 @@
     "amd64"
   ],
   "created_at": 1796947967180,
-  "updated_at": 1796947967180,
+  "updated_at": 1798271686494,
   "min_tipi_version": "4.5.0"
 }
