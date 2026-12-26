@@ -7,7 +7,7 @@ services:
       CSRF_COOKIE_SECURE: 'FALSE'
       SESSION_COOKIE_SECURE: 'FALSE'
       DEBUG: 'FALSE'
-    image: mrmn/pdfding:v1.7.2
+    image: mrmn/pdfding:v1.15.1
     restart: unless-stopped
     volumes:
     - source: ${APP_DATA_DIR}/data/db
