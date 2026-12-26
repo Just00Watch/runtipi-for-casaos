@@ -5,8 +5,8 @@
   "dynamic_config": true,
   "port": 21003,
   "id": "ddns-go",
-  "tipi_version": 1,
-  "version": "6.17.1",
+  "tipi_version": 2,
+  "version": "v6.18.4",
   "categories": [
     "network"
   ],
@@ -20,6 +20,6 @@
     "arm64"
   ],
   "created_at": 1796947962277,
-  "updated_at": 1796947962277,
+  "updated_at": 1798271506376,
   "min_tipi_version": "4.5.0"
 }
