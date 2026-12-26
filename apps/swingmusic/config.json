@@ -5,8 +5,8 @@
   "dynamic_config": true,
   "port": 1970,
   "id": "swingmusic",
-  "tipi_version": 1,
-  "version": "2.1.4",
+  "tipi_version": 2,
+  "version": "v3.1.0",
   "categories": [
     "media"
   ],
@@ -20,6 +20,6 @@
     "amd64"
   ],
   "created_at": 1796947966435,
-  "updated_at": 1796947966435,
+  "updated_at": 1798271676300,
   "min_tipi_version": "4.5.0"
 }
