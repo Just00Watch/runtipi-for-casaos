@@ -51,7 +51,7 @@ services:
       WEAVIATE_API_KEY: WVF5YThaHlkYwhGUSmCRgsX3tD5ngdN8pkih
       WEAVIATE_ENDPOINT: http://weaviate:8080
       WEB_API_CORS_ALLOW_ORIGINS: '*'
-    image: langgenius/dify-api:0.15.8
+    image: langgenius/dify-api:1.21.1
     networks:
     - ssrf_proxy_network
     - dify
@@ -75,9 +75,7 @@ services:
       target: /configs/sandbox
       type: bind
   db:
-    command: "postgres -c 'max_connections=100'\n         -c 'shared_buffers=128MB'\n\
-      \         -c 'work_mem=4MB'\n         -c 'maintenance_work_mem=64MB'\n     \
-      \    -c 'effective_cache_size=4096MB'\n"
+    command: "postgres -c 'max_connections=100'\n         -c 'shared_buffers=128MB'\n         -c 'work_mem=4MB'\n         -c 'maintenance_work_mem=64MB'\n         -c 'effective_cache_size=4096MB'\n"
     container_name: dify-db
     environment:
       PGDATA: /var/lib/postgresql/data/pgdata

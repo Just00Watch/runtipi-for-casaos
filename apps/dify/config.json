@@ -5,8 +5,8 @@
   "dynamic_config": true,
   "port": 3701,
   "id": "dify",
-  "tipi_version": 1,
-  "version": "0.15.8",
+  "tipi_version": 2,
+  "version": "1.21.1",
   "categories": [
     "ai"
   ],
@@ -20,6 +20,6 @@
     "amd64"
   ],
   "created_at": 1796947962446,
-  "updated_at": 1796947962446,
+  "updated_at": 1798271510017,
   "min_tipi_version": "4.5.0"
 }
