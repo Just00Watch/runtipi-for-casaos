@@ -5,8 +5,8 @@
   "dynamic_config": true,
   "port": 3004,
   "id": "openspeedtest",
-  "tipi_version": 1,
-  "version": "2.0.6",
+  "tipi_version": 2,
+  "version": "v2.0.9",
   "categories": [
     "network"
   ],
@@ -20,6 +20,6 @@
     "arm64"
   ],
   "created_at": 1796947965152,
-  "updated_at": 1796947965152,
+  "updated_at": 1798271627605,
   "min_tipi_version": "4.5.0"
 }

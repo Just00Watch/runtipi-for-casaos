@@ -1,7 +1,7 @@
 services:
   openspeedtest:
     container_name: openspeedtest
-    image: openspeedtest/latest:v2.0.6
+    image: openspeedtest/latest:v2.0.9
     restart: unless-stopped
     x-runtipi:
       is_main: true
