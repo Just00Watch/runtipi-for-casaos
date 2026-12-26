@@ -6,7 +6,7 @@ services:
       HABITS_STORAGE: USER_DISK
       INDEX_HABIT_DATE_COLUMNS: '5'
       TRUSTED_LOCAL_EMAIL: your@email.com
-    image: daya0576/beaverhabits:0.9.1
+    image: daya0576/beaverhabits:0.11.1
     restart: unless-stopped
     user: 1000:1000
     volumes:

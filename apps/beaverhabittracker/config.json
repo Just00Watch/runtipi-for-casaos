@@ -5,8 +5,8 @@
   "dynamic_config": true,
   "port": 15580,
   "id": "beaverhabittracker",
-  "tipi_version": 1,
-  "version": "0.9.1",
+  "tipi_version": 2,
+  "version": "0.11.1",
   "categories": [
     "utilities"
   ],
@@ -21,6 +21,6 @@
     "arm64"
   ],
   "created_at": 1796947961753,
-  "updated_at": 1796947961753,
+  "updated_at": 1798271492407,
   "min_tipi_version": "4.5.0"
 }
