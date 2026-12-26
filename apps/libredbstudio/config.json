@@ -5,8 +5,8 @@
   "dynamic_config": true,
   "port": 3016,
   "id": "libredbstudio",
-  "tipi_version": 1,
-  "version": "1.2.0",
+  "tipi_version": 2,
+  "version": "2.7.0",
   "categories": [
     "development"
   ],
@@ -21,6 +21,6 @@
     "arm64"
   ],
   "created_at": 1796947964140,
-  "updated_at": 1796947964140,
+  "updated_at": 1798271562262,
   "min_tipi_version": "4.5.0"
 }
