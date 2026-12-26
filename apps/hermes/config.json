@@ -5,7 +5,7 @@
   "dynamic_config": true,
   "port": 9119,
   "id": "hermes",
-  "tipi_version": 2,
+  "tipi_version": 3,
   "version": "v2026.9.24",
   "categories": [
     "ai"
@@ -21,6 +21,6 @@
     "arm64"
   ],
   "created_at": 1796947963091,
-  "updated_at": 1798271521295,
+  "updated_at": 1798271533410,
   "min_tipi_version": "4.5.0"
 }
