@@ -5,8 +5,8 @@
   "dynamic_config": true,
   "port": 8383,
   "id": "unifi-controller",
-  "tipi_version": 1,
-  "version": "8.0.7",
+  "tipi_version": 2,
+  "version": "8.0.24",
   "categories": [
     "network"
   ],
@@ -21,6 +21,6 @@
     "arm64"
   ],
   "created_at": 1796947966904,
-  "updated_at": 1796947966904,
+  "updated_at": 1798271681572,
   "min_tipi_version": "4.5.0"
 }
