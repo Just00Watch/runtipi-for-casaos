@@ -5,8 +5,8 @@
   "dynamic_config": true,
   "port": 21030,
   "id": "siyuan-note",
-  "tipi_version": 1,
-  "version": "3.6.5",
+  "tipi_version": 2,
+  "version": "v3.9.1",
   "categories": [
     "utilities"
   ],
@@ -21,6 +21,6 @@
     "arm64"
   ],
   "created_at": 1796947966127,
-  "updated_at": 1796947966127,
+  "updated_at": 1798271662392,
   "min_tipi_version": "4.5.0"
 }

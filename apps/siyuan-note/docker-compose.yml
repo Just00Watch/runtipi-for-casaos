@@ -5,7 +5,7 @@ services:
     environment:
       PGID: '1000'
       PUID: '1000'
-    image: b3log/siyuan:v3.6.5
+    image: b3log/siyuan:v3.9.1
     restart: unless-stopped
     volumes:
     - source: ${APP_DATA_DIR}/data/workspace
