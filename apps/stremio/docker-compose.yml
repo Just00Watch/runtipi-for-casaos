@@ -6,7 +6,7 @@ services:
     environment:
       NO_CORS: '1'
       AUTO_SERVER_URL: '1'
-    image: tsaridas/stremio-docker:v1.3.4
+    image: tsaridas/stremio-docker:v1.3.19
     ports:
     - 11470:11470/tcp
     privileged: false
