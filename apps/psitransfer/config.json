@@ -5,8 +5,8 @@
   "dynamic_config": true,
   "port": 13001,
   "id": "psitransfer",
-  "tipi_version": 1,
-  "version": "2.4.1",
+  "tipi_version": 2,
+  "version": "v2.4.8",
   "categories": [
     "utilities"
   ],
@@ -20,6 +20,6 @@
     "arm64"
   ],
   "created_at": 1796947965625,
-  "updated_at": 1796947965625,
+  "updated_at": 1798271646739,
   "min_tipi_version": "4.5.0"
 }

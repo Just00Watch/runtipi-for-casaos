@@ -3,7 +3,7 @@ services:
     container_name: psitransfer
     environment:
       PSITRANSFER_ADMIN_PASS: secret
-    image: psitrax/psitransfer:v2.4.1
+    image: psitrax/psitransfer:v2.4.8
     restart: unless-stopped
     volumes:
     - source: ${APP_DATA_DIR}/data/data
