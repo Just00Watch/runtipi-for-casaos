@@ -5,8 +5,8 @@
   "dynamic_config": true,
   "port": 1313,
   "id": "hugo",
-  "tipi_version": 1,
-  "version": "0.161.1",
+  "tipi_version": 2,
+  "version": "v0.173.1",
   "categories": [
     "development"
   ],
@@ -21,6 +21,6 @@
     "arm64"
   ],
   "created_at": 1796947963252,
-  "updated_at": 1796947963252,
+  "updated_at": 1798271540570,
   "min_tipi_version": "4.5.0"
 }
