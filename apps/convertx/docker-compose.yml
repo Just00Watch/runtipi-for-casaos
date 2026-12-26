@@ -4,7 +4,7 @@ services:
     environment:
       JWT_SECRET: aLongAndSecretStringUsedToSignTheJSONWebToken1234
       HTTP_ALLOWED: 'true'
-    image: c4illin/convertx:v0.17.0
+    image: c4illin/convertx:v0.20.0
     restart: unless-stopped
     volumes:
     - source: ${APP_DATA_DIR}/data/data

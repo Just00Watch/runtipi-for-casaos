@@ -5,8 +5,8 @@
   "dynamic_config": true,
   "port": 21002,
   "id": "convertx",
-  "tipi_version": 1,
-  "version": "0.17.0",
+  "tipi_version": 2,
+  "version": "v0.20.0",
   "categories": [
     "utilities"
   ],
@@ -20,6 +20,6 @@
     "arm64"
   ],
   "created_at": 1796947962128,
-  "updated_at": 1796947962128,
+  "updated_at": 1798271503337,
   "min_tipi_version": "4.5.0"
 }
