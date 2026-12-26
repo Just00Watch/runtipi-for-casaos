@@ -5,8 +5,8 @@
   "dynamic_config": true,
   "port": 8582,
   "id": "downtify",
-  "tipi_version": 1,
-  "version": "2.7.0",
+  "tipi_version": 2,
+  "version": "3.16.1",
   "categories": [
     "media"
   ],
@@ -21,6 +21,6 @@
     "arm64"
   ],
   "created_at": 1796947962478,
-  "updated_at": 1796947962478,
+  "updated_at": 1798271511810,
   "min_tipi_version": "4.5.0"
 }
