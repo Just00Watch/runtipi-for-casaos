@@ -5,8 +5,8 @@
   "dynamic_config": true,
   "port": 3025,
   "id": "flowiseai",
-  "tipi_version": 1,
-  "version": "3.1.2",
+  "tipi_version": 2,
+  "version": "3.1.4",
   "categories": [
     "ai"
   ],
@@ -20,6 +20,6 @@
     "amd64"
   ],
   "created_at": 1796947962790,
-  "updated_at": 1796947962790,
+  "updated_at": 1798271513927,
   "min_tipi_version": "4.5.0"
 }
