@@ -5,8 +5,8 @@
   "dynamic_config": true,
   "port": 3306,
   "id": "mariadb",
-  "tipi_version": 1,
-  "version": "11.4.8",
+  "tipi_version": 2,
+  "version": "11.8.10",
   "categories": [
     "development"
   ],
@@ -21,6 +21,6 @@
     "arm64"
   ],
   "created_at": 1796947964373,
-  "updated_at": 1796947964373,
+  "updated_at": 1798271583336,
   "min_tipi_version": "4.5.0"
 }

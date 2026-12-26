@@ -10,7 +10,7 @@ services:
       PUID: '1000'
       REMOTE_SQL: ''
       TZ: ${TZ}
-    image: linuxserver/mariadb:11.4.8
+    image: linuxserver/mariadb:11.8.10
     restart: unless-stopped
     volumes:
     - source: /DATA/AppData/mariadb/config
