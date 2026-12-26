@@ -5,8 +5,8 @@
   "dynamic_config": true,
   "port": 3051,
   "id": "anythingllm",
-  "tipi_version": 1,
-  "version": "1.14.2",
+  "tipi_version": 2,
+  "version": "1.21.0",
   "categories": [
     "ai"
   ],
@@ -20,6 +20,6 @@
     "amd64"
   ],
   "created_at": 1796947961663,
-  "updated_at": 1796947961663,
+  "updated_at": 1798271488613,
   "min_tipi_version": "4.5.0"
 }
