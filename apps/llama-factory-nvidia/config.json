@@ -5,8 +5,8 @@
   "dynamic_config": true,
   "port": 18877,
   "id": "llama-factory-nvidia",
-  "tipi_version": 1,
-  "version": "0.9.4",
+  "tipi_version": 2,
+  "version": "0.9.5",
   "categories": [
     "ai"
   ],
@@ -20,6 +20,6 @@
     "amd64"
   ],
   "created_at": 1796947963827,
-  "updated_at": 1796947963827,
+  "updated_at": 1798271566679,
   "min_tipi_version": "4.5.0"
 }
