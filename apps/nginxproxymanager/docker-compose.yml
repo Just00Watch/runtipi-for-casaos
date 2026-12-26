@@ -1,7 +1,7 @@
 services:
   nginxproxymanager:
     container_name: nginxproxymanager
-    image: jc21/nginx-proxy-manager:2.13.5
+    image: jc21/nginx-proxy-manager:2.17.1
     ports:
     - 1024:80/tcp
     - 1025:443/tcp
