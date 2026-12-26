@@ -5,8 +5,8 @@
   "dynamic_config": true,
   "port": 21006,
   "id": "gopeed",
-  "tipi_version": 1,
-  "version": "1.9.3",
+  "tipi_version": 2,
+  "version": "v2.0.0",
   "categories": [
     "media"
   ],
@@ -21,6 +21,6 @@
     "arm64"
   ],
   "created_at": 1796947962920,
-  "updated_at": 1796947962920,
+  "updated_at": 1798271530528,
   "min_tipi_version": "4.5.0"
 }
