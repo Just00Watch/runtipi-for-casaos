@@ -5,8 +5,8 @@
   "dynamic_config": true,
   "port": 21022,
   "id": "peanut",
-  "tipi_version": 1,
-  "version": "6.0.0",
+  "tipi_version": 2,
+  "version": "6.3.0",
   "categories": [
     "automation"
   ],
@@ -20,6 +20,6 @@
     "arm64"
   ],
   "created_at": 1796947965332,
-  "updated_at": 1796947965332,
+  "updated_at": 1798271638232,
   "min_tipi_version": "4.5.0"
 }
