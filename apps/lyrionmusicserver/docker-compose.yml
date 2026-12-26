@@ -3,7 +3,7 @@ services:
     container_name: lyrionmusicserver
     environment:
       HTTP_PORT: '9000'
-    image: lmscommunity/lyrionmusicserver:9.1.1
+    image: lmscommunity/lyrionmusicserver:9.2.0
     ports:
     - 9090:9090/tcp
     - 3483:3483/tcp

@@ -5,8 +5,8 @@
   "dynamic_config": true,
   "port": 21013,
   "id": "lyrionmusicserver",
-  "tipi_version": 1,
-  "version": "9.1.1",
+  "tipi_version": 2,
+  "version": "9.2.0",
   "categories": [
     "media"
   ],
@@ -21,6 +21,6 @@
     "arm64"
   ],
   "created_at": 1796947964317,
-  "updated_at": 1796947964317,
+  "updated_at": 1798271579656,
   "min_tipi_version": "4.5.0"
 }
