@@ -14,7 +14,7 @@ services:
       - --spider
       - http://localhost/api/info
       timeout: 3s
-    image: wallabag/wallabag:2.6.14
+    image: wallabag/wallabag:2.6.19
     restart: unless-stopped
     volumes:
     - source: ${APP_DATA_DIR}/data/images

@@ -5,8 +5,8 @@
   "dynamic_config": true,
   "port": 25661,
   "id": "wallabag",
-  "tipi_version": 1,
-  "version": "2.6.14",
+  "tipi_version": 2,
+  "version": "2.6.19",
   "categories": [
     "utilities"
   ],
@@ -21,6 +21,6 @@
     "arm64"
   ],
   "created_at": 1796947967291,
-  "updated_at": 1796947967291,
+  "updated_at": 1798271690042,
   "min_tipi_version": "4.5.0"
 }
