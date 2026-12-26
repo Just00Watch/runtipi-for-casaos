@@ -4,7 +4,7 @@ services:
     environment:
       OPENLIST_ADMIN_PASSWORD: casaos
       UMASK: '022'
-    image: openlistteam/openlist:v4.2.2
+    image: openlistteam/openlist:v4.2.10
     restart: unless-stopped
     user: 999:1000
     volumes:

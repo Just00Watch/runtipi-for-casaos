@@ -5,8 +5,8 @@
   "dynamic_config": true,
   "port": 21019,
   "id": "openlist",
-  "tipi_version": 1,
-  "version": "4.2.2",
+  "tipi_version": 2,
+  "version": "v4.2.10",
   "categories": [
     "utilities"
   ],
@@ -21,6 +21,6 @@
     "arm64"
   ],
   "created_at": 1796947965122,
-  "updated_at": 1796947965122,
+  "updated_at": 1798271623843,
   "min_tipi_version": "4.5.0"
 }
