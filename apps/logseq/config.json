@@ -5,8 +5,8 @@
   "dynamic_config": true,
   "port": 3325,
   "id": "logseq",
-  "tipi_version": 1,
-  "version": "0.10.10",
+  "tipi_version": 2,
+  "version": "v0.10.15",
   "categories": [
     "utilities"
   ],
@@ -21,6 +21,6 @@
     "arm64"
   ],
   "created_at": 1796947964176,
-  "updated_at": 1796947964176,
+  "updated_at": 1798271570677,
   "min_tipi_version": "4.5.0"
 }

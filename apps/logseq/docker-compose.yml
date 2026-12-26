@@ -4,7 +4,7 @@ services:
     environment:
       PGID: '1000'
       PUID: '1000'
-    image: correctroad/logseq:v0.10.10
+    image: correctroad/logseq:v0.10.15
     ports:
     - 12315:12315/tcp
     privileged: true
