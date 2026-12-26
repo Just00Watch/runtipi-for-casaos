@@ -5,8 +5,8 @@
   "dynamic_config": true,
   "port": 3050,
   "id": "ztnet",
-  "tipi_version": 1,
-  "version": "0.7.18",
+  "tipi_version": 2,
+  "version": "0.8.10",
   "categories": [
     "network"
   ],
@@ -21,6 +21,6 @@
     "arm64"
   ],
   "created_at": 1796947967751,
-  "updated_at": 1796947967751,
+  "updated_at": 1798271698535,
   "min_tipi_version": "4.5.0"
 }
