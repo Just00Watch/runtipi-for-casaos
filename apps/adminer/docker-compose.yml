@@ -1,7 +1,7 @@
 services:
   adminer:
     container_name: adminer
-    image: adminer:5.4.2
+    image: adminer:6.3.2
     restart: unless-stopped
     x-runtipi:
       is_main: true

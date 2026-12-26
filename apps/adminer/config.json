@@ -5,8 +5,8 @@
   "dynamic_config": true,
   "port": 8080,
   "id": "adminer",
-  "tipi_version": 1,
-  "version": "5.4.2",
+  "tipi_version": 2,
+  "version": "6.3.2",
   "categories": [
     "development"
   ],
@@ -21,6 +21,6 @@
     "arm64"
   ],
   "created_at": 1796947961383,
-  "updated_at": 1796947961383,
+  "updated_at": 1798271482682,
   "min_tipi_version": "4.5.0"
 }
