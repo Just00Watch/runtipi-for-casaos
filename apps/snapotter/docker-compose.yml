@@ -19,7 +19,7 @@ services:
       - -fsS
       - http://localhost:1349/api/v1/health
       timeout: 10s
-    image: snapotter/snapotter:2.2.0
+    image: snapotter/snapotter:2.4.0
     restart: unless-stopped
     volumes:
     - source: ${APP_DATA_DIR}/data/data
