@@ -5,8 +5,8 @@
   "dynamic_config": true,
   "port": 21029,
   "id": "sickchill",
-  "tipi_version": 1,
-  "version": "2023.6.27",
+  "tipi_version": 2,
+  "version": "2024.3.1",
   "categories": [
     "media"
   ],
@@ -21,6 +21,6 @@
     "arm64"
   ],
   "created_at": 1796947966075,
-  "updated_at": 1796947966075,
+  "updated_at": 1798271658483,
   "min_tipi_version": "4.5.0"
 }
