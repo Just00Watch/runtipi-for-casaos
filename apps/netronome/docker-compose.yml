@@ -3,8 +3,7 @@ services:
     cap_add:
     - NET_RAW
     command:
-    - "config=/data/.config/netronome/config.toml\nif [ ! -f \"$$config\" ]; then\n\
-      \  netronome generate-config\nfi\nexec netronome serve"
+    - "config=/data/.config/netronome/config.toml\nif [ ! -f \"$$config\" ]; then\n  netronome generate-config\nfi\nexec netronome serve"
     container_name: netronome
     entrypoint:
     - /sbin/tini
@@ -15,7 +14,7 @@ services:
       NETRONOME__HOST: 0.0.0.0
       NETRONOME__PORT: '7575'
       TZ: ${TZ}
-    image: ghcr.io/autobrr/netronome:v0.13.0
+    image: ghcr.io/autobrr/netronome:v0.17.0
     restart: unless-stopped
     volumes:
     - source: ${APP_DATA_DIR}/data/data

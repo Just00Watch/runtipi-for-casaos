@@ -5,8 +5,8 @@
   "dynamic_config": true,
   "port": 7575,
   "id": "netronome",
-  "tipi_version": 1,
-  "version": "0.13.0",
+  "tipi_version": 2,
+  "version": "v0.17.0",
   "categories": [
     "network"
   ],
@@ -21,6 +21,6 @@
     "arm64"
   ],
   "created_at": 1796947964685,
-  "updated_at": 1796947964685,
+  "updated_at": 1798271596388,
   "min_tipi_version": "4.5.0"
 }
