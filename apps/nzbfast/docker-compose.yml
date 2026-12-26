@@ -6,7 +6,7 @@ services:
       PGID: '1000'
       PUID: '1000'
       TZ: ${TZ}
-    image: nzbfast/nzbfast:1.3.1
+    image: nzbfast/nzbfast:1.11.0
     restart: unless-stopped
     volumes:
     - source: ${APP_DATA_DIR}/data/config

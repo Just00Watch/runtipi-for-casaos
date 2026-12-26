@@ -5,8 +5,8 @@
   "dynamic_config": true,
   "port": 21039,
   "id": "nzbfast",
-  "tipi_version": 1,
-  "version": "1.3.1",
+  "tipi_version": 2,
+  "version": "1.11.0",
   "categories": [
     "media"
   ],
@@ -21,6 +21,6 @@
     "arm64"
   ],
   "created_at": 1796947967898,
-  "updated_at": 1796947967898,
+  "updated_at": 1798271605899,
   "min_tipi_version": "4.5.0"
 }
