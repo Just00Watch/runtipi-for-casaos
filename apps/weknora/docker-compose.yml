@@ -169,7 +169,7 @@ services:
         condition: service_healthy
     environment:
       MAX_FILE_SIZE_MB: '50'
-    image: wechatopenai/weknora-ui:v0.2.14
+    image: wechatopenai/weknora-ui:v0.9.3
     networks:
     - weknora-network
     restart: unless-stopped
