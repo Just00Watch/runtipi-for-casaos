@@ -5,8 +5,8 @@
   "dynamic_config": true,
   "port": 21016,
   "id": "netbird",
-  "tipi_version": 1,
-  "version": "0.62.3",
+  "tipi_version": 2,
+  "version": "0.86.0",
   "categories": [
     "network"
   ],
@@ -21,6 +21,6 @@
     "arm64"
   ],
   "created_at": 1796947964656,
-  "updated_at": 1796947964656,
+  "updated_at": 1798271592173,
   "min_tipi_version": "4.5.0"
 }

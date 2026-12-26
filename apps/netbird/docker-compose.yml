@@ -11,7 +11,7 @@ services:
       NB_HOSTNAME: Zima
       NB_MANAGEMENT_URL: ''
       NB_SETUP_KEY: ''
-    image: netbirdio/netbird:0.62.3
+    image: netbirdio/netbird:0.86.0
     restart: unless-stopped
     volumes:
     - source: ${APP_DATA_DIR}/data
