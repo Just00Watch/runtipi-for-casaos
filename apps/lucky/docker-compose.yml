@@ -2,7 +2,7 @@ services:
   lucky:
     environment:
       TZ: ${TZ}
-    image: gdy666/lucky:2.27.2
+    image: gdy666/lucky:v3.8.1
     privileged: false
     restart: unless-stopped
     volumes:

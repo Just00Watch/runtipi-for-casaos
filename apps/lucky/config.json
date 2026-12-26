@@ -5,8 +5,8 @@
   "dynamic_config": true,
   "port": 16601,
   "id": "lucky",
-  "tipi_version": 1,
-  "version": "2.27.2",
+  "tipi_version": 2,
+  "version": "v3.8.1",
   "categories": [
     "network"
   ],
@@ -21,6 +21,6 @@
     "arm64"
   ],
   "created_at": 1796947964204,
-  "updated_at": 1796947964204,
+  "updated_at": 1798271574509,
   "min_tipi_version": "4.5.0"
 }
