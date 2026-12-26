@@ -5,8 +5,8 @@
   "dynamic_config": true,
   "port": 14592,
   "id": "karakeep",
-  "tipi_version": 1,
-  "version": "0.33.2",
+  "tipi_version": 2,
+  "version": "0.36.0",
   "categories": [
     "utilities"
   ],
@@ -21,6 +21,6 @@
     "arm64"
   ],
   "created_at": 1796947963765,
-  "updated_at": 1796947963765,
+  "updated_at": 1798271549845,
   "min_tipi_version": "4.5.0"
 }

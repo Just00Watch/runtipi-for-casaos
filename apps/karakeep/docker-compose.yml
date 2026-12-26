@@ -12,7 +12,7 @@ services:
       NEXTAUTH_SECRET: change_this_to_a_long_random_string
       NEXTAUTH_URL: http://localhost:14592
       OPENAI_API_KEY: ''
-    image: ghcr.io/karakeep-app/karakeep:0.33.2
+    image: ghcr.io/karakeep-app/karakeep:0.36.0
     networks:
     - karakeep
     restart: unless-stopped
