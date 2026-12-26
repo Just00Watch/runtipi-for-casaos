@@ -9,8 +9,7 @@ services:
       DEFAULT_PAD_TEXT: 'Welcome to Etherpad on CasaOS!
 
 
-        This pad text is synchronized as you type, so that everyone viewing this page
-        sees the same text. This allows you to collaborate seamlessly on documents!
+        This pad text is synchronized as you type, so that everyone viewing this page sees the same text. This allows you to collaborate seamlessly on documents!
 
 
         Get involved with Etherpad at https://etherpad.org
@@ -32,7 +31,7 @@ services:
       - -O-
       - http://localhost:9001/health
       timeout: 10s
-    image: etherpad/etherpad:3.1.0
+    image: etherpad/etherpad:3.4.0
     restart: unless-stopped
     volumes:
     - source: ${APP_DATA_DIR}/data/var

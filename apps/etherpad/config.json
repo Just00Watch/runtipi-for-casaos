@@ -5,8 +5,8 @@
   "dynamic_config": true,
   "port": 9001,
   "id": "etherpad",
-  "tipi_version": 1,
-  "version": "3.1.0",
+  "tipi_version": 2,
+  "version": "3.4.0",
   "categories": [
     "utilities"
   ],
@@ -21,6 +21,6 @@
     "arm64"
   ],
   "created_at": 1796947962612,
-  "updated_at": 1796947962612,
+  "updated_at": 1798271518551,
   "min_tipi_version": "4.5.0"
 }
