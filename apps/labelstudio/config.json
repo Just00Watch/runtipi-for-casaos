@@ -5,8 +5,8 @@
   "dynamic_config": true,
   "port": 21011,
   "id": "labelstudio",
-  "tipi_version": 1,
-  "version": "1.23.0",
+  "tipi_version": 2,
+  "version": "1.23.2",
   "categories": [
     "ai"
   ],
@@ -21,6 +21,6 @@
     "arm64"
   ],
   "created_at": 1796947963867,
-  "updated_at": 1796947963867,
+  "updated_at": 1798271553989,
   "min_tipi_version": "4.5.0"
 }
