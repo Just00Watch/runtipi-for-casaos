@@ -9,7 +9,7 @@ services:
     environment:
       LANGFLOW_DATABASE_URL: postgresql://langflow:langflow@langflow-postgres:5432/langflow
       LANGFLOW_CONFIG_DIR: /app/langflow
-    image: langflowai/langflow:1.9.3
+    image: langflowai/langflow:1.14.1
     networks:
     - langflow-net
     user: 0:0

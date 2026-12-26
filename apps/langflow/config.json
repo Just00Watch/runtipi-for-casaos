@@ -5,8 +5,8 @@
   "dynamic_config": true,
   "port": 17860,
   "id": "langflow",
-  "tipi_version": 1,
-  "version": "1.9.3",
+  "tipi_version": 2,
+  "version": "1.14.1",
   "categories": [
     "ai"
   ],
@@ -20,6 +20,6 @@
     "amd64"
   ],
   "created_at": 1796947963941,
-  "updated_at": 1796947963941,
+  "updated_at": 1798271557370,
   "min_tipi_version": "4.5.0"
 }
